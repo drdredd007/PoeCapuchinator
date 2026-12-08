@@ -64,7 +64,7 @@ def fixture_install(src,target):
 
 def exercise(src,previous):
     with tempfile.TemporaryDirectory(prefix='PoE update ') as temp:
-        root=Path(temp)
+        root=Path(temp).resolve()
         folder=root/"PoE user's portable & maps"
         folder.mkdir()
         target=folder/'renamed editor.exe'

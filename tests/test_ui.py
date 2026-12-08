@@ -41,7 +41,7 @@ class EditorTests(unittest.TestCase):
         except tk.TclError as exc:
             self.skipTest(str(exc))
         self.temp = tempfile.TemporaryDirectory()
-        self.base = Path(self.temp.name)
+        self.base = Path(self.temp.name).resolve()
         self.addCleanup(self.temp.cleanup)
         for obj,name,result in [(settings,'location',self.base/'prefs'/'settings.json'),
                                 (client_options,'locate',None),(engine,'game_closed',None)]:
