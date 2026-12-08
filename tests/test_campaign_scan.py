@@ -67,6 +67,12 @@ class CampaignTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'No verified landmark regions'):
             campaign_scan.discover(FixtureIndex(self.data),None,None,reviewed={})
 
+    def test_fade_checks_sprite_capacity_during_discovery(self):
+        index=FixtureIndex(self.data)
+        with self.assertRaisesRegex(ValueError,'No verified landmark regions'):
+            campaign_scan.discover(index,None,None,reviewed={},hide_explored=True)
+        self.assertIn(self.sheet,campaign_scan.discover(index,None,None,reviewed={})[0])
+
     def test_room_actor_must_be_inside_a_specific_tagged_cell(self):
         text='version 31\n1\n"ritual_site"\nk 2 1 0\nk 1 1 1 0 n 0\n5 5 0 0 1 "visual.ao" "mapboss"'
         self.assertEqual(campaign_scan.room_evidence(text),({'ritual_site'},{('ritual_site','boss')}))

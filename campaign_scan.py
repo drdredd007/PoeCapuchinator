@@ -154,7 +154,7 @@ def room_evidence(text):
     return tags,found
 
 
-def discover(index, base, live, log=lambda s:None, reviewed=None):
+def discover(index, base, live, log=lambda s:None, reviewed=None, hide_explored=False):
     paths = {p for p in index.paths() if p.endswith(('.tdt','.tst','.tmd','.arm','.mtp','.dds'))}
     cache = {}
     skipped = defaultdict(list)
@@ -281,7 +281,10 @@ def discover(index, base, live, log=lambda s:None, reviewed=None):
                     targets.setdefault(t,[candidates[t],0])[1] |= 1<<turn
             if not targets:
                 continue
-            list(terrain_marks.placements(atlas,raw,w,h,targets))
+            if hide_explored:
+                terrain_marks.explorable_layout(atlas,raw,w,h,targets)
+            else:
+                list(terrain_marks.placements(atlas,raw,w,h,targets))
             if atlas in atlases or atlas in multiple:
                 multiple.add(atlas)
                 atlases.pop(atlas,None)

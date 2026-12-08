@@ -342,7 +342,7 @@ def operate(root, zoom_on=False, reveal_on=False, zoom=1.6, restore=False, log=l
         try:
             if 'terrain_marks' in profile['options']:
                 idx=catalog.Catalog(base/'_.index.bin')
-                atlases,report=campaign_scan.discover(idx,base,root,log)
+                atlases,report=campaign_scan.discover(idx,base,root,log,hide_explored=profile['hide_explored_landmarks'])
                 report['index_sha256']=m['files']['_.index.bin']['sha256']
                 report['selected_atlases']=sum(smoother.included(path,profile) for path in atlases)
             landmarks=bool(report and report['selected_atlases'])

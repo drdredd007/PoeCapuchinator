@@ -106,6 +106,10 @@ def profile(data=None):
     if type(entrance_only) is not bool:
         raise ValueError('Invalid pointer distance scope.')
     result['entrance_only']=entrance_only
+    hide_explored=data.get('hide_explored_landmarks',True)
+    if type(hide_explored) is not bool:
+        raise ValueError('Invalid explored landmark setting.')
+    result['hide_explored_landmarks']=hide_explored
     icon=data.get('marker_icon','ExpeditionPOI')
     if not isinstance(icon,str) or not re.fullmatch(r'[A-Za-z0-9_]{1,80}',icon):raise ValueError('Invalid icon ID.')
     result['marker_icon']=icon
@@ -184,7 +188,7 @@ MARKER_OPTIONS = frozenset(MARKER_TARGETS.values())
 def profile_revision(p):
     # Older builds appended the marker to the shared object definition.
     if 'terrain_marks' in p['options']:
-        return campaign_scan.REVISION
+        return campaign_scan.REVISION + int(p['hide_explored_landmarks'])
     if p['entrance_only'] and 'icon_range' in p['options']:
         return 4
     return 3 if MARKER_OPTIONS.intersection(p['options']) else 1
@@ -349,7 +353,7 @@ def apply(base, live, stage, manifest, p, log, idx=None, atlases=None):
     if idx is None:
         idx=catalog.Catalog(base/'_.index.bin')
     if atlases is None and 'terrain_marks' in p['options']:
-        atlases,_=campaign_scan.discover(idx,base,live,log)
+        atlases,_=campaign_scan.discover(idx,base,live,log,hide_explored=p['hide_explored_landmarks'])
     found=classify(idx,p,atlases)
     redirects=set(found.values()).intersection(EMPTY.values())|set(p['aliases'].values())
     markers=bool(MARKER_OPTIONS.intersection(p['options']))
@@ -359,6 +363,11 @@ def apply(base, live, stage, manifest, p, log, idx=None, atlases=None):
     required.update(atlas_indices.values())
     if atlas_indices:
         required.update((ICONS,terrain_marks.ICON_TEXTURE))
+        if p['hide_explored_landmarks']:
+            if terrain_marks.TILE_SHADER in found:
+                raise ValueError('The selected campaign landmarks control the terrain shader.')
+            found[terrain_marks.TILE_SHADER]='landmark_tiles'
+            required.add(terrain_marks.TILE_SHADER)
     optional=set(found).difference(p['edits'],p['aliases'],required,redirects)
     records=idx.records(set(found)|redirects|required,optional)
     unresolved=set(found).difference(records)
@@ -397,7 +406,10 @@ def apply(base, live, stage, manifest, p, log, idx=None, atlases=None):
                 try:
                     if kind=='terrain_marks':
                         mtp=idx.read(records[atlas_indices[path]],base,live,cache)
-                        value=terrain_marks.draw(path,original,mtp,icons,atlases[path]['tiles'])
+                        draw=terrain_marks.draw_explorable if p['hide_explored_landmarks'] else terrain_marks.draw
+                        value=draw(path,original,mtp,icons,atlases[path]['tiles'])
+                    elif kind=='landmark_tiles':
+                        value=terrain_marks.tile_shader(original)
                     else:
                         value=transform(path,kind,original,p)
                 except (UnicodeError,json.JSONDecodeError):

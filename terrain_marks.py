@@ -10,6 +10,7 @@ ICON_NAMES = {'exit':'Entrance', 'waypoint':'Waypoint', 'portal':'Portal',
               'boss':'UniqueMonsterAlive', 'quest':'QuestObject'}
 OPACITY = 0.68
 SIDE = 24
+TILE_SHADER = 'shaders/minimap_pixel.hlsl'
 # Two small palettes sampled from the native sprites. Their transport colors
 # identify marked pixels in the terrain pass before fog and terrain opacity.
 WARM = ((12,5,2),(51,35,17),(100,54,12),(159,74,24),(180,101,41),(207,85,40),
@@ -124,23 +125,26 @@ def sprites(texture, rows):
         return result
 
 
-def placements(path, mtp, width, height, targets=None):
-    side=SIDE//4
+def placements(path, mtp, width, height, targets=None, unit=4):
+    side=SIDE//unit
     for (l,t,r,b),kinds in rectangles(path,mtp,width,height,targets):
-        x1,y1,x2,y2=(l+3)//4,(t+3)//4,r//4,b//4
-        columns=min(len(kinds),(x2-x1+1)//(side+1))
-        if not columns:
-            raise ValueError('Terrain tile is too narrow for a landmark: '+path)
-        rows=(len(kinds)+columns-1)//columns
-        span=rows*(side+1)-1
-        if span>y2-y1:
-            raise ValueError('Terrain tile is too short for its landmarks: '+path)
+        x1,y1,x2,y2=(l+unit-1)//unit,(t+unit-1)//unit,r//unit,b//unit
+        for gap in ((1,0) if unit==8 else (1,)):
+            step=side+gap
+            columns=min(len(kinds),(x2-x1+gap)//step)
+            if columns:
+                rows=(len(kinds)+columns-1)//columns
+                span=rows*step-gap
+                if span<=y2-y1:
+                    break
+        else:
+            raise ValueError('Terrain tile is too small for its landmarks: '+path)
         top=(y1+y2-span)//2
         for i,kind in enumerate(kinds):
             row,col=divmod(i,columns)
             cells=min(columns,len(kinds)-row*columns)
-            left=(x1+x2-(cells*(side+1)-1))//2
-            yield left+col*(side+1),top+row*(side+1),kind
+            left=(x1+x2-(cells*step-gap))//2
+            yield left+col*step,top+row*step,kind
 
 
 def dimensions(path, dds, length):
@@ -161,6 +165,65 @@ def draw(path, dds, mtp, icons, targets=None):
             pos=148+16*((y0+y)*(w//4)+x0+x)
             out[pos:pos+16]=block
     return bytes(out)
+
+
+def _solid_block(alpha, rgb565=0):
+    return struct.pack('<BB6xHHI',alpha,alpha,rgb565,rgb565,0)
+
+
+def explorable_layout(path,mtp,w,h,targets):
+    marks=list(placements(path,mtp,w,h,targets,unit=8))
+    roles=sorted({kind for _,_,kind in marks})
+    if (w&(w-1) or h&(h-1) or max(w,h)>32768 or len(roles)>(w//128)*(h//128)):
+        raise ValueError('Unsupported landmark sheet dimensions: '+path)
+    return marks,roles
+
+
+def draw_explorable(path, dds, mtp, icons, targets=None):
+    w,h=dimensions(path,dds,len(dds))
+    marks,roles=explorable_layout(path,mtp,w,h,targets)
+    if not marks:
+        return dds
+    columns=w//128
+    # Mip 0 keeps the complete original. A block in mip 1 identifies an 8x8
+    # part of a sprite. Mip 2 holds one full-resolution sprite per role.
+    lookup=bytearray(w*h//4)
+    sheet=bytearray(w*h//16)
+    for x,y,kind in marks:
+        first=1+9*roles.index(kind)
+        for dy in range(3):
+            for dx in range(3):
+                offset=16*((y+dy)*(w//8)+x+dx)
+                lookup[offset:offset+16]=_solid_block(first+dy*3+dx)
+    for slot,kind in enumerate(roles):
+        row,col=divmod(slot,columns)
+        for x,y,data in icons[kind]:
+            offset=16*((row*8+1+y)*(w//16)+col*8+1+x)
+            sheet[offset:offset+16]=data
+    # Corner signatures occupy the padding outside the first row of sprites.
+    sheet[:16]=_solid_block((w.bit_length()-1)*16+h.bit_length()-1,0xf81f)
+    corner=16*(w//16-1)
+    sheet[corner:corner+16]=_solid_block(197,0x07ff)
+    header=bytearray(dds[:148])
+    for offset,flags in ((8,0x20000),(108,0x400008)):
+        struct.pack_into('<I',header,offset,struct.unpack_from('<I',dds,offset)[0]|flags)
+    struct.pack_into('<I',header,28,3)
+    return b''.join((header,memoryview(dds)[148:],lookup,sheet))
+
+
+def tile_shader(data):
+    entry=b'float4 RenderTiles('
+    next_entry=b'float4 RenderIcons('
+    sample=b'float4 texcolour = SAMPLE_TEX2D( tilemap_sampler, SamplerLinearClampOffsetNoBias, input.texture_uv );'
+    before,start,rest=data.partition(entry)
+    body,end,after=rest.partition(next_entry)
+    if (not start or not end or entry in rest or body.count(sample)!=1
+            or b'float4 ReadVisibilitySample(' not in before or b'LandmarkTileSample(' in data):
+        raise ValueError('The minimap terrain shader layout has changed.')
+    helper=(Path(__file__).parent/'landmark_tiles.hlsl').read_bytes().replace(b'\r\n',b'\n')
+    newline=b'\r\n' if b'\r\n' in data else b'\n'
+    body=body.replace(sample,sample+newline+b'    texcolour = LandmarkTileSample(input, texcolour);')
+    return before+helper.replace(b'\n',newline)+newline+start+body+end+after
 
 
 def blend(data):

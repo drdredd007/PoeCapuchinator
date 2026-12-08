@@ -417,7 +417,8 @@ class App:
                                             initialfile='campaign-report.json',defaultextension='.json',
                                             filetypes=[('JSON report','*.json')])
         if dest:
-            self.job('Scanning campaign resources…',lambda log:scan_to_file(folder,dest,log),
+            hide_explored=self.profile.hide_explored.get()
+            self.job('Scanning campaign resources…',lambda log:scan_to_file(folder,dest,log,hide_explored),
                      lambda result:self.notice(result+' Scan report saved.'))
 
     def run(self,mode):
@@ -509,11 +510,11 @@ class App:
         self.root.destroy()
 
 
-def scan_to_file(folder,dest,log=lambda s:None):
+def scan_to_file(folder,dest,log=lambda s:None,hide_explored=True):
     root,base=profile_tools.original(folder)
     index_path=base/'_.index.bin'
     index=engine.catalog.Catalog(index_path)
-    _,report=engine.campaign_scan.discover(index,base,root,log)
+    _,report=engine.campaign_scan.discover(index,base,root,log,hide_explored=hide_explored)
     report['index_sha256']=engine.digest(index_path)
     engine.atomic_json(Path(dest),report)
     return engine.campaign_scan.summary(report)
