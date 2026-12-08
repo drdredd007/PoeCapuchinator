@@ -1,0 +1,59 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Pack/1.0.0": {
+        "dependencies": {
+          "LibGGPK3.LibGGPK3": "2.7.5"
+        },
+        "runtime": {
+          "Pack.dll": {}
+        }
+      },
+      "aianlinb.SystemExtensions/1.8.0": {
+        "runtime": {
+          "lib/net8.0/SystemExtensions.dll": {
+            "assemblyVersion": "1.8.0.0",
+            "fileVersion": "1.8.0.0"
+          }
+        }
+      },
+      "LibGGPK3.LibGGPK3/2.7.5": {
+        "dependencies": {
+          "aianlinb.SystemExtensions": "1.8.0"
+        },
+        "runtime": {
+          "lib/net8.0/LibGGPK3.dll": {
+            "assemblyVersion": "2.7.5.0",
+            "fileVersion": "2.7.5.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Pack/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "aianlinb.SystemExtensions/1.8.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-IZGei0/D0SzZeKWOYlJBP5GTHWUHQI/uppTYWppKQScxDLxwK88sH2zLSRBmvL5jAnYkYq2Eu9mApoAz9xcqmA==",
+      "path": "aianlinb.systemextensions/1.8.0",
+      "hashPath": "aianlinb.systemextensions.1.8.0.nupkg.sha512"
+    },
+    "LibGGPK3.LibGGPK3/2.7.5": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-3iqtus2ETW7FXp3OSGLXZIR75UE/zjof3ZCGCvAf/x7NkFQuMkxK6pDPwjiGfigWBaW6gDM6obYbLN8FQ//Kyg==",
+      "path": "libggpk3.libggpk3/2.7.5",
+      "hashPath": "libggpk3.libggpk3.2.7.5.nupkg.sha512"
+    }
+  }
+}

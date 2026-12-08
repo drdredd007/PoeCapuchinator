@@ -1,0 +1,666 @@
+{
+  "minimap/metadata_terrain_beach_features.dds": {
+    "metadata/terrain/beach/features/beach_waypoint_v02_01.tdt": [["waypoint"], 15]
+  },
+  "minimap/metadata_terrain_desert_arduracaravan.dds": {
+    "metadata/terrain/desert/arduracaravan/arduracaravan_waypoint.tdt": [["waypoint"], 15]
+  },
+  "minimap/metadata_terrain_desert_areatransitions.dds": {
+    "metadata/terrain/desert/areatransitions/hyenacanyon_entrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/areatransitions/hyenacanyon_entrance_02.tdt": [["exit"], 15],
+    "metadata/terrain/desert/areatransitions/ruin_passagestair_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_badlands_features.dds": {
+    "metadata/terrain/desert/badlands/features/areatransition_badlandstopits_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/badlands/features/badlands_entrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/badlands/features/mastodonarena_01.tdt": [["boss"], 15],
+    "metadata/terrain/desert/badlands/features/ogarena_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_desert_badlands_townridge.dds": {
+    "metadata/terrain/desert/badlands/townridge/townridge_entrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_buriedcity_features.dds": {
+    "metadata/terrain/desert/buriedcity/features/cityroof_entrance.tdt": [["exit"], 15],
+    "metadata/terrain/desert/buriedcity/features/citywall_2_entrance.tdt": [["exit"], 15],
+    "metadata/terrain/desert/buriedcity/features/keth_sinkholetransition_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/buriedcity/features/keth_stairs_ruinentrance.tdt": [["exit"], 15],
+    "metadata/terrain/desert/buriedcity/features/queenkabalaroom_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_desert_buriedcity_towntiles.dds": {
+    "metadata/terrain/desert/buriedcity/towntiles/entrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_caravan.dds": {
+    "metadata/terrain/desert/caravan/caravan_waypoint.tdt": [["waypoint"], 15]
+  },
+  "minimap/metadata_terrain_desert_cavepath_features.dds": {
+    "metadata/terrain/desert/cavepath/features/arena_golemboss_01.tdt": [["boss"], 15],
+    "metadata/terrain/desert/cavepath/features/cave_entrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/cavepath/features/cave_entrance_01_r270.tdt": [["exit"], 15],
+    "metadata/terrain/desert/cavepath/features/cave_entrance_01_r90.tdt": [["exit"], 15],
+    "metadata/terrain/desert/cavepath/features/thickwall_cave_entrance.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_cavepath_towntiles.dds": {
+    "metadata/terrain/desert/cavepath/towntiles/cavepathtowncliff_entrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_cavetitans_features.dds": {
+    "metadata/terrain/desert/cavetitans/features/staircase_entrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/cavetitans/features/titan_arena_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_desert_farudincarts_features.dds": {
+    "metadata/terrain/desert/farudincarts/features/dreadnoughtarena.tdt": [["boss"], 15],
+    "metadata/terrain/desert/farudincarts/features/dreadnoughtarena_01.tdt": [["boss"], 9],
+    "metadata/terrain/desert/farudincarts/features/dreadnoughtarena_02.tdt": [["boss"], 15],
+    "metadata/terrain/desert/farudincarts/features/dreadnoughtarena_03.tdt": [["boss"], 15],
+    "metadata/terrain/desert/farudincarts/features/maraketh_cart_entrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_foundry_features.dds": {
+    "metadata/terrain/desert/foundry/features/foundry_bossroom_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_desert_gates.dds": {
+    "metadata/terrain/desert/gates/boss_arena_core.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_desert_gates_features.dds": {
+    "metadata/terrain/desert/gates/features/boss_arena.tdt": [["boss"], 15],
+    "metadata/terrain/desert/gates/features/gatebridge.tdt": [["quest"], 15],
+    "metadata/terrain/desert/gates/features/gatewallborder_transition.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_kethascendancy_level_1_buriedcity.dds": {
+    "metadata/terrain/desert/kethascendancy/level_1/buriedcity/buriedcity_entrancearch_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_kethascendancy_level_1_feature.dds": {
+    "metadata/terrain/desert/kethascendancy/level_1/feature/entrance_01.tdt": [["exit"], 1],
+    "metadata/terrain/desert/kethascendancy/level_1/feature/entrance_doorless_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/kethascendancy/level_1/feature/entrance_ruins_01.tdt": [["exit", "waypoint"], 15],
+    "metadata/terrain/desert/kethascendancy/level_1/feature/entrance_ruins_sin_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/kethascendancy/level_1/feature/exit_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/kethascendancy/level_1/feature/grandentrance.tdt": [["exit"], 15],
+    "metadata/terrain/desert/kethascendancy/level_1/feature/thickwall_cave_entrance.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_maraketh_arena.dds": {
+    "metadata/terrain/desert/maraketh/arena/goddess_door_open_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_maraketh_arena_hallway.dds": {
+    "metadata/terrain/desert/maraketh/arena/hallway/shrine_01.tdt": [["quest"], 15],
+    "metadata/terrain/desert/maraketh/arena/hallway/shrine_02.tdt": [["quest"], 15]
+  },
+  "minimap/metadata_terrain_desert_maraketh_features.dds": {
+    "metadata/terrain/desert/maraketh/features/kethentrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/maraketh/features/thickwall_bosstransition_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_maraketh_traitorspassage.dds": {
+    "metadata/terrain/desert/maraketh/traitorspassage/traitorspassage_arena_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_desert_oasis_features.dds": {
+    "metadata/terrain/desert/oasis/features/dwake_arena_01.tdt": [["boss"], 15],
+    "metadata/terrain/desert/oasis/features/dwake_arenaentrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/oasis/features/oasisarena01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_desert_oasis_towntiles.dds": {
+    "metadata/terrain/desert/oasis/towntiles/entrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/oasis/towntiles/entrance_02.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_pillars_base.dds": {
+    "metadata/terrain/desert/pillars/base/exit_door_feature_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/pillars/base/pillarbasewide_door_feature_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/pillars/base/pillarbasewide_stairsup_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_pillars_base_arena.dds": {
+    "metadata/terrain/desert/pillars/base/arena/bossnest_01.tdt": [["boss"], 15],
+    "metadata/terrain/desert/pillars/base/arena/bossroom_01.tdt": [["boss"], 15],
+    "metadata/terrain/desert/pillars/base/arena/bossroom_02.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_desert_pillars_lower.dds": {
+    "metadata/terrain/desert/pillars/lower/pillarlowerentrance_hole_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_pillars_tops.dds": {
+    "metadata/terrain/desert/pillars/tops/pillararena.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_desert_pillars_towntiles.dds": {
+    "metadata/terrain/desert/pillars/towntiles/entrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_quarry_features.dds": {
+    "metadata/terrain/desert/quarry/features/entrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/quarry/features/jamanraritualsite_01.tdt": [["quest"], 7],
+    "metadata/terrain/desert/quarry/features/jamanraritualsite_02.tdt": [["quest"], 15],
+    "metadata/terrain/desert/quarry/features/maraketh_entrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/quarry/features/miningshaftcrane.tdt": [["exit"], 15],
+    "metadata/terrain/desert/quarry/features/miningshaftfloor.tdt": [["waypoint"], 15]
+  },
+  "minimap/metadata_terrain_desert_quarry_towntiles.dds": {
+    "metadata/terrain/desert/quarry/towntiles/maraketh_entrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_traidingtown.dds": {
+    "metadata/terrain/desert/traidingtown/3x3_well.tdt": [["portal"], 15],
+    "metadata/terrain/desert/traidingtown/tradingtown_ccmm_01.tdt": [["waypoint"], 15]
+  },
+  "minimap/metadata_terrain_desert_unwalkabledune_titans_carttowntiles.dds": {
+    "metadata/terrain/desert/unwalkabledune/titans/carttowntiles/entrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_desert_unwalkabledune_titans_feature.dds": {
+    "metadata/terrain/desert/unwalkabledune/titans/feature/cartentrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/unwalkabledune/titans/feature/centretile_larger.tdt": [["quest"], 15],
+    "metadata/terrain/desert/unwalkabledune/titans/feature/grottoexit01.tdt": [["exit"], 15],
+    "metadata/terrain/desert/unwalkabledune/titans/feature/titan_valley_boss_01.tdt": [["waypoint"], 15],
+    "metadata/terrain/desert/unwalkabledune/titans/feature/titanquest01.tdt": [["quest"], 15],
+    "metadata/terrain/desert/unwalkabledune/titans/feature/titanquest02.tdt": [["quest"], 15],
+    "metadata/terrain/desert/unwalkabledune/titans/feature/titanquest03.tdt": [["quest"], 15],
+    "metadata/terrain/desert/unwalkabledune/titans/feature/uniqueboss01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_desert_waypoints.dds": {
+    "metadata/terrain/desert/waypoints/waypoint_dryruins.tdt": [["waypoint"], 1],
+    "metadata/terrain/desert/waypoints/waypoint_kethdungeon.tdt": [["waypoint"], 1]
+  },
+  "minimap/metadata_terrain_dungeon_doryanissanctum_features.dds": {
+    "metadata/terrain/dungeon/doryanissanctum/features/doryani_arena_01.tdt": [["boss"], 15],
+    "metadata/terrain/dungeon/doryanissanctum/features/waypoint_doryani.tdt": [["waypoint"], 15]
+  },
+  "minimap/metadata_terrain_dungeon_machinarium.dds": {
+    "metadata/terrain/dungeon/machinarium/waypoint_machinarium.tdt": [["waypoint"], 15]
+  },
+  "minimap/metadata_terrain_dungeon_nextfeatures.dds": {
+    "metadata/terrain/dungeon/nextfeatures/dungeon_entrance_thick_v02_01.tdt": [["exit"], 15],
+    "metadata/terrain/dungeon/nextfeatures/dungeon_entrance_thick_v02_01_wildcard.tdt": [["exit"], 15],
+    "metadata/terrain/dungeon/nextfeatures/dungeon_entrance_thick_v04_01.tdt": [["exit"], 15],
+    "metadata/terrain/dungeon/nextfeatures/dungeon_entrance_thin_noyellow_v01_02.tdt": [["exit"], 15],
+    "metadata/terrain/dungeon/nextfeatures/dungeon_entrance_thin_v01_01.tdt": [["exit"], 15],
+    "metadata/terrain/dungeon/nextfeatures/dungeon_entrance_thin_v01_01_forced.tdt": [["exit"], 15],
+    "metadata/terrain/dungeon/nextfeatures/dungeon_entrance_thin_v01_01_open.tdt": [["exit"], 15],
+    "metadata/terrain/dungeon/nextfeatures/dungeon_entrance_thin_v02_01.tdt": [["exit"], 15],
+    "metadata/terrain/dungeon/nextfeatures/machinarium_entrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/dungeon/nextfeatures/machinarium_entrance_02.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_dungeon_treasurevault.dds": {
+    "metadata/terrain/dungeon/treasurevault/archivisttile_01.tdt": [["boss"], 15],
+    "metadata/terrain/dungeon/treasurevault/bosschannel_02.tdt": [["boss"], 15],
+    "metadata/terrain/dungeon/treasurevault/knowledgewinginnerentrance01_01.tdt": [["exit"], 15],
+    "metadata/terrain/dungeon/treasurevault/treasurewinginnerentrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/dungeon/treasurevault/treasurewinginnerentrancedouble_01.tdt": [["exit"], 15],
+    "metadata/terrain/dungeon/treasurevault/vaulttosunken.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_dungeon_treasurevault_treasurevaultpastfeatures.dds": {
+    "metadata/terrain/dungeon/treasurevault/treasurevaultpastfeatures/treasurewinginnerentrance_02.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_dungeon_ziggurat.dds": {
+    "metadata/terrain/dungeon/ziggurat/ziggurat_to_sunkencity_01.tdt": [["exit"], 15],
+    "metadata/terrain/dungeon/ziggurat/ziggurat_upper_arena_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_dungeon_ziggurat_zigguratarena.dds": {
+    "metadata/terrain/dungeon/ziggurat/zigguratarena/zigguratarena.tdt": [["boss"], 9]
+  },
+  "minimap/metadata_terrain_forestcave_features.dds": {
+    "metadata/terrain/forestcave/features/forestcave_entrance_hole_v01_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_gallows_act1_1_4_rooms.dds": {
+    "metadata/terrain/gallows/act1/1_4/rooms/entrance_tile2.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_gallows_act2_2_8_rooms.dds": {
+    "metadata/terrain/gallows/act2/2_8/rooms/g2_8_waypoint.tdt": [["waypoint"], 15]
+  },
+  "minimap/metadata_terrain_gallows_act4_4_14_tiles.dds": {
+    "metadata/terrain/gallows/act4/4_14/tiles/entrancemetatile.tdt": [["exit"], 15],
+    "metadata/terrain/gallows/act4/4_14/tiles/piertownentrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_gallows_act4_4_14_tiles_features.dds": {
+    "metadata/terrain/gallows/act4/4_14/tiles/features/arena_01.tdt": [["boss"], 15],
+    "metadata/terrain/gallows/act4/4_14/tiles/features/arena_entrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_gallows_act4_interlude_part3_p3_4_tiles.dds": {
+    "metadata/terrain/gallows/act4_interlude/part3/p3_4/tiles/entrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part1_p1_1_feature.dds": {
+    "metadata/terrain/interlude/part1/p1_1/feature/forest_transition_01.tdt": [["exit"], 15],
+    "metadata/terrain/interlude/part1/p1_1/feature/monolith_transition_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part1_p1_2_feature.dds": {
+    "metadata/terrain/interlude/part1/p1_2/feature/farmlands_transition_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part1_p1_3.dds": {
+    "metadata/terrain/interlude/part1/p1_3/holten_transition_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part1_p1_4.dds": {
+    "metadata/terrain/interlude/part1/p1_4/blackwood_transition_01.tdt": [["exit"], 15],
+    "metadata/terrain/interlude/part1/p1_4/chaple_01.tdt": [["boss"], 15],
+    "metadata/terrain/interlude/part1/p1_4/holton_estate_transition_01.tdt": [["exit"], 15],
+    "metadata/terrain/interlude/part1/p1_4/holtondocktransition.tdt": [["exit"], 15],
+    "metadata/terrain/interlude/part1/p1_4/prison_entrance.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part1_p1_5.dds": {
+    "metadata/terrain/interlude/part1/p1_5/holten_prison_bossroom.tdt": [["boss"], 15],
+    "metadata/terrain/interlude/part1/p1_5/holten_prison_entrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part2_gatepassageinterior.dds": {
+    "metadata/terrain/interlude/part2/gatepassageinterior/dockentrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/interlude/part2/gatepassageinterior/dockentrance_02.tdt": [["exit"], 15],
+    "metadata/terrain/interlude/part2/gatepassageinterior/dockentrance_03.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part2_gates_areatransitions.dds": {
+    "metadata/terrain/interlude/part2/gates/areatransitions/gatesend_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part2_p2_1.dds": {
+    "metadata/terrain/interlude/part2/p2_1/dregs_transition.tdt": [["exit"], 14],
+    "metadata/terrain/interlude/part2/p2_1/forge_entrance.tdt": [["exit"], 9],
+    "metadata/terrain/interlude/part2/p2_1/gates_exit_transition_01.tdt": [["exit"], 3],
+    "metadata/terrain/interlude/part2/p2_1/salt_waste_bossroom.tdt": [["boss"], 15],
+    "metadata/terrain/interlude/part2/p2_1/titan_forge.tdt": [["quest"], 11]
+  },
+  "minimap/metadata_terrain_interlude_part2_p2_2.dds": {
+    "metadata/terrain/interlude/part2/p2_2/penitentarchive_exit.tdt": [["exit"], 15],
+    "metadata/terrain/interlude/part2/p2_2/salt_waste_entrance.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part2_p2_3.dds": {
+    "metadata/terrain/interlude/part2/p2_3/bossroomtile.tdt": [["boss"], 15],
+    "metadata/terrain/interlude/part2/p2_3/penitentarchive_entrance.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part2_p2_4.dds": {
+    "metadata/terrain/interlude/part2/p2_4/saitwaste_entrance_transition.tdt": [["exit", "waypoint"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part2_p2_7.dds": {
+    "metadata/terrain/interlude/part2/p2_7/qimah_bossroom.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part2_p2_7_features.dds": {
+    "metadata/terrain/interlude/part2/p2_7/features/thickwall_entrancetransition_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part2_town.dds": {
+    "metadata/terrain/interlude/part2/town/crossroad_bazzar.tdt": [["waypoint"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part3_p3_1.dds": {
+    "metadata/terrain/interlude/part3/p3_1/jungle_to_kriarvillage_transition.tdt": [["exit"], 15],
+    "metadata/terrain/interlude/part3/p3_1/town_to_jungle_transition.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part3_p3_2.dds": {
+    "metadata/terrain/interlude/part3/p3_2/jungle_transition.tdt": [["exit"], 15],
+    "metadata/terrain/interlude/part3/p3_2/kriarvillage_bossroom.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part3_p3_3.dds": {
+    "metadata/terrain/interlude/part3/p3_3/glacialtarn_bossroom.tdt": [["boss"], 15],
+    "metadata/terrain/interlude/part3/p3_3/kriarvillage_entrance.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part3_p3_4.dds": {
+    "metadata/terrain/interlude/part3/p3_4/cave_bossroom.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part3_p3_5.dds": {
+    "metadata/terrain/interlude/part3/p3_5/kriarsummit_entrance.tdt": [["exit", "waypoint"], 15],
+    "metadata/terrain/interlude/part3/p3_5/ravine_exit_transition.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part3_p3_6.dds": {
+    "metadata/terrain/interlude/part3/p3_6/entrance_summit_02.tdt": [["exit"], 15],
+    "metadata/terrain/interlude/part3/p3_6/ravine_bossroom.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_interlude_part3_p3_7.dds": {
+    "metadata/terrain/interlude/part3/p3_7/bloodvault_bossroom.tdt": [["boss"], 15],
+    "metadata/terrain/interlude/part3/p3_7/vault_entrance.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_bloodfever_features.dds": {
+    "metadata/terrain/islands/tiles/bloodfever/features/bloodfevertongakanu_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/bloodfever/features/entrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/bloodfever/features/entrance_shoreline.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_bloodfever_features_arenacombined.dds": {
+    "metadata/terrain/islands/tiles/bloodfever/features/arenacombined/arenacombined_01.tdt": [["boss"], 1]
+  },
+  "minimap/metadata_terrain_islands_tiles_bloodfever_features_ngakanu.dds": {
+    "metadata/terrain/islands/tiles/bloodfever/features/ngakanu/mini_boss_01.tdt": [["boss"], 1],
+    "metadata/terrain/islands/tiles/bloodfever/features/ngakanu/ngakanutobloodfever_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_coraldungeon_features.dds": {
+    "metadata/terrain/islands/tiles/coraldungeon/features/area_transition_stww_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/coraldungeon/features/goblincaveentrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/coraldungeon/features/sirencoveentrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_coraldungeon_features_goblincavearena.dds": {
+    "metadata/terrain/islands/tiles/coraldungeon/features/goblincavearena/goblincavearena_01.tdt": [["boss"], 15],
+    "metadata/terrain/islands/tiles/coraldungeon/features/goblincavearena/goblincavearena_02.tdt": [["boss"], 15],
+    "metadata/terrain/islands/tiles/coraldungeon/features/goblincavearena/goblincavearenaentrance_02.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_coraldungeon_features_sinkholeintro.dds": {
+    "metadata/terrain/islands/tiles/coraldungeon/features/sinkholeintro/sinkhole_entrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/coraldungeon/features/sinkholeintro/sinkhole_entrance_02.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/coraldungeon/features/sinkholeintro/sinkhole_ship_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_coraldungeon_features_spiral_slices.dds": {
+    "metadata/terrain/islands/tiles/coraldungeon/features/spiral_slices/sinkhole_spiral_slice_stairsdown_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_coraldungeon_thickwall_coralsinkhole_arena.dds": {
+    "metadata/terrain/islands/tiles/coraldungeon/thickwall/coralsinkhole/arena/sudokuarena_03.tdt": [["boss"], 15],
+    "metadata/terrain/islands/tiles/coraldungeon/thickwall/coralsinkhole/arena/yamaarena_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_island_features.dds": {
+    "metadata/terrain/islands/tiles/island/features/unwalkablecliff_transition_up_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/island/features/unwalkablecliff_transition_up_02.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_island_journeysend.dds": {
+    "metadata/terrain/islands/tiles/island/journeysend/boss_entrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/island/journeysend/bossarena_02.tdt": [["boss"], 15],
+    "metadata/terrain/islands/tiles/island/journeysend/bossarena_jne_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_island_kedgebay.dds": {
+    "metadata/terrain/islands/tiles/island/kedgebay/bossarena_01.tdt": [["boss"], 15],
+    "metadata/terrain/islands/tiles/island/kedgebay/shoreline_arenaentrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_island_shrikeisland.dds": {
+    "metadata/terrain/islands/tiles/island/shrikeisland/shrikeisland_entrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/island/shrikeisland/shrikeislandarena.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_island_unwalkablecliff_kedgebay.dds": {
+    "metadata/terrain/islands/tiles/island/unwalkablecliff/kedgebay/unwalkablecliff_caveentrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_island_volcano_goblins_features.dds": {
+    "metadata/terrain/islands/tiles/island/volcano/goblins/features/goblinminesentrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/island/volcano/goblins/features/goblintownarena_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_kalguurship.dds": {
+    "metadata/terrain/islands/tiles/kalguurship/kalguurship_town_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/kalguurship/kalguurship_town_02.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_precursor_features.dds": {
+    "metadata/terrain/islands/tiles/precursor/features/precursor_dungeonentrance.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_prison_features.dds": {
+    "metadata/terrain/islands/tiles/prison/features/confinement_exit_up_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/prison/features/dungeon_prison_boss_exit_v01_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/prison/features/dungeon_prison_entrance_down_v01_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/prison/features/dungeon_prison_entrance_thin_v01_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/prison/features/dungeon_prison_entrance_thin_v02_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/prison/features/dungeon_prison_entrance_thin_v03_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/prison/features/dungeon_prison_entrance_thin_v03_02.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/prison/features/dungeon_prison_exit_up_v01_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/prison/features/dungeon_prison_exit_up_v01_01_confinement.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_prison_features_barnacles.dds": {
+    "metadata/terrain/islands/tiles/prison/features/barnacles/dungeon_prison_entrance_thin_v01_02.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_prison_features_lowerprison.dds": {
+    "metadata/terrain/islands/tiles/prison/features/lowerprison/prisonerarena01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_prison_islandintro.dds": {
+    "metadata/terrain/islands/tiles/prison/islandintro/prison_entrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_town.dds": {
+    "metadata/terrain/islands/tiles/town/kingsmarch_centre.tdt": [["portal", "waypoint"], 1],
+    "metadata/terrain/islands/tiles/town/kingsmarch_dock.tdt": [["exit"], 1],
+    "metadata/terrain/islands/tiles/town/kingsmarch_westgate.tdt": [["exit"], 1]
+  },
+  "minimap/metadata_terrain_islands_tiles_tropicalisland_features.dds": {
+    "metadata/terrain/islands/tiles/tropicalisland/features/boattransition_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/tropicalisland/features/shark_arena_01.tdt": [["boss"], 15],
+    "metadata/terrain/islands/tiles/tropicalisland/features/shark_arena_02.tdt": [["boss"], 15],
+    "metadata/terrain/islands/tiles/tropicalisland/features/tropicalcoastcliff_crabcave_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_tropicalisland_tropicalcliff.dds": {
+    "metadata/terrain/islands/tiles/tropicalisland/tropicalcliff/tropicalcliff_cc_cove_01.tdt": [["exit"], 15],
+    "metadata/terrain/islands/tiles/tropicalisland/tropicalcliff/tropicalcliff_cv_cove_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_twilightisland_digsite_digsitefeature.dds": {
+    "metadata/terrain/islands/tiles/twilightisland/digsite/digsitefeature/digsite_entrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_twilightisland_feature.dds": {
+    "metadata/terrain/islands/tiles/twilightisland/feature/twilightarena.tdt": [["boss"], 1],
+    "metadata/terrain/islands/tiles/twilightisland/feature/twilightdocks_02.tdt": [["exit"], 9],
+    "metadata/terrain/islands/tiles/twilightisland/feature/twilightexit_03.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_twilightisland_precursorruins_arena.dds": {
+    "metadata/terrain/islands/tiles/twilightisland/precursorruins/arena/bossarena_forge_pcr_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_islands_tiles_whalestranding_arena.dds": {
+    "metadata/terrain/islands/tiles/whalestranding/arena/whalestrandingarena.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_jungle_aggorat_features.dds": {
+    "metadata/terrain/jungle/aggorat/features/aggorat_sacrificialaltar_01.tdt": [["quest"], 15],
+    "metadata/terrain/jungle/aggorat/features/aggorat_sacrificialaltar_02.tdt": [["quest"], 15],
+    "metadata/terrain/jungle/aggorat/features/aggorat_sacrificialaltar_03.tdt": [["quest"], 15],
+    "metadata/terrain/jungle/aggorat/features/aggorat_sacrificialaltar_04.tdt": [["quest"], 15],
+    "metadata/terrain/jungle/aggorat/features/aggorat_sacrificialaltar_05.tdt": [["quest"], 15],
+    "metadata/terrain/jungle/aggorat/features/aggorat_sacrificialaltar_06.tdt": [["quest"], 15],
+    "metadata/terrain/jungle/aggorat/features/aggoratarena_01.tdt": [["boss"], 15],
+    "metadata/terrain/jungle/aggorat/features/aggoratarena_past_01.tdt": [["boss"], 15],
+    "metadata/terrain/jungle/aggorat/features/aggorattosunkencity_01.tdt": [["exit"], 11],
+    "metadata/terrain/jungle/aggorat/features/doryanissanctumentrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_jungle_aggorat_features_present.dds": {
+    "metadata/terrain/jungle/aggorat/features/present/aggorat_sacrificialaltar_01.tdt": [["quest"], 15],
+    "metadata/terrain/jungle/aggorat/features/present/aggorat_sacrificialaltar_02.tdt": [["quest"], 15],
+    "metadata/terrain/jungle/aggorat/features/present/aggorat_sacrificialaltar_03.tdt": [["quest"], 15],
+    "metadata/terrain/jungle/aggorat/features/present/aggorat_sacrificialaltar_04.tdt": [["quest"], 15],
+    "metadata/terrain/jungle/aggorat/features/present/aggorat_sacrificialaltar_05.tdt": [["quest"], 15],
+    "metadata/terrain/jungle/aggorat/features/present/aggorat_sacrificialaltar_06.tdt": [["quest"], 15],
+    "metadata/terrain/jungle/aggorat/features/present/aggorattosunkencity_present_01.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/aggorat/features/present/doryanissanctumentrancepresent_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_jungle_aggorat_outerwall.dds": {
+    "metadata/terrain/jungle/aggorat/outerwall/aggoratouterarena_02.tdt": [["boss"], 15],
+    "metadata/terrain/jungle/aggorat/outerwall/aggoratouterarena_present_02.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_jungle_areatransitions.dds": {
+    "metadata/terrain/jungle/areatransitions/doryanissanctumentranceint_01_01.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/areatransitions/sandsweptmarsh_to_town.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/areatransitions/snakepit_to_jungledepths.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/areatransitions/sunkencity_transition_present_01.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/areatransitions/sunkencity_transition_present_01_unwalkable.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/areatransitions/vaulttosunkenmega.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_jungle_areatransitions_sunkencity.dds": {
+    "metadata/terrain/jungle/areatransitions/sunkencity/jungle_gatefaceentrance_chaos_01.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/areatransitions/sunkencity/jungle_pyramid_entrance_atziri_01.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/areatransitions/sunkencity/jungle_pyramid_entrance_atziri_01_metatile.tdt": [["exit"], 9],
+    "metadata/terrain/jungle/areatransitions/sunkencity/jungle_pyramid_entrance_atziri_02.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/areatransitions/sunkencity/jungle_pyramid_entrance_viper_01.tdt": [["exit"], 12],
+    "metadata/terrain/jungle/areatransitions/sunkencity/jungle_town_lower_entrance_past_01.tdt": [["exit"], 12],
+    "metadata/terrain/jungle/areatransitions/sunkencity/utzaal_knowledge_vault_entrance_01.tdt": [["exit"], 12],
+    "metadata/terrain/jungle/areatransitions/sunkencity/utzaal_treasure_vault_entrance_01.tdt": [["exit"], 12],
+    "metadata/terrain/jungle/areatransitions/sunkencity/utzaalcity_transition_past_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_jungle_areatransitions_sunkencitypresent.dds": {
+    "metadata/terrain/jungle/areatransitions/sunkencitypresent/jungle_pyramid_entrance_atziri_03.tdt": [["exit"], 12],
+    "metadata/terrain/jungle/areatransitions/sunkencitypresent/jungle_pyramid_entrance_atziri_04.tdt": [["exit"], 12],
+    "metadata/terrain/jungle/areatransitions/sunkencitypresent/jungle_pyramid_entrance_vault_01.tdt": [["exit"], 12],
+    "metadata/terrain/jungle/areatransitions/sunkencitypresent/jungle_town_lower_entrance_01_nodoor.tdt": [["exit"], 12],
+    "metadata/terrain/jungle/areatransitions/sunkencitypresent/sunken_knowledge_vault_entrance_01.tdt": [["exit"], 12],
+    "metadata/terrain/jungle/areatransitions/sunkencitypresent/sunkencitytotown_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_jungle_chaostemple_arenas.dds": {
+    "metadata/terrain/jungle/chaostemple/arenas/arena_chimaera_01.tdt": [["boss"], 1],
+    "metadata/terrain/jungle/chaostemple/arenas/arena_chimaera_02.tdt": [["boss"], 1],
+    "metadata/terrain/jungle/chaostemple/arenas/arena_chimaera_03.tdt": [["boss"], 1],
+    "metadata/terrain/jungle/chaostemple/arenas/arena_frog_01.tdt": [["boss"], 11],
+    "metadata/terrain/jungle/chaostemple/arenas/arena_owl_01.tdt": [["boss"], 3],
+    "metadata/terrain/jungle/chaostemple/arenas/trialmasterarena.tdt": [["boss"], 1],
+    "metadata/terrain/jungle/chaostemple/arenas/trialmasterarenapristine.tdt": [["boss"], 1]
+  },
+  "minimap/metadata_terrain_jungle_chaostemple_ledge.dds": {
+    "metadata/terrain/jungle/chaostemple/ledge/chaostreasureroomexit_01.tdt": [["exit"], 7],
+    "metadata/terrain/jungle/chaostemple/ledge/chaostrialentrance.tdt": [["exit"], 4],
+    "metadata/terrain/jungle/chaostemple/ledge/ultimatumdoor_entrance.tdt": [["exit"], 12]
+  },
+  "minimap/metadata_terrain_jungle_jungleexterior_areatransitions.dds": {
+    "metadata/terrain/jungle/jungleexterior/areatransitions/chimeraljungle_to_chaostemple.tdt": [["exit"], 3],
+    "metadata/terrain/jungle/jungleexterior/areatransitions/chimeralwetlands_to_jungledepths.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/jungleexterior/areatransitions/jungledepths_to_carverbog.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/jungleexterior/areatransitions/jungledepths_to_chimeralwetlands.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/jungleexterior/areatransitions/jungledepths_to_snakepit.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/jungleexterior/areatransitions/jungledepths_to_snakepit_oneway.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/jungleexterior/areatransitions/jungledepths_to_town.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/jungleexterior/areatransitions/jungletowaterways_01.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/jungleexterior/areatransitions/jungletowaterways_01_reverse.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/jungleexterior/areatransitions/observatory_entrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/jungleexterior/areatransitions/waterways_to_carverbog.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_jungle_jungleexterior_bog_areatransition.dds": {
+    "metadata/terrain/jungle/jungleexterior/bog/areatransition/entrancebog_01.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/jungleexterior/bog/areatransition/entrancebog_02.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_jungle_jungleexterior_bog_features.dds": {
+    "metadata/terrain/jungle/jungleexterior/bog/features/burningwitcharena.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_jungle_jungleexterior_feature.dds": {
+    "metadata/terrain/jungle/jungleexterior/feature/jungle_towaterway_bossentrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/jungleexterior/feature/jungle_towaterway_bossexit_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_jungle_jungleexterior_sandtowater.dds": {
+    "metadata/terrain/jungle/jungleexterior/sandtowater/junglegroundpuddle_bossroom.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_jungle_jungleexterior_sandtowater_feature.dds": {
+    "metadata/terrain/jungle/jungleexterior/sandtowater/feature/entrancecaravanford_01.tdt": [["exit", "portal", "waypoint"], 15]
+  },
+  "minimap/metadata_terrain_jungle_sandsweptmarsh.dds": {
+    "metadata/terrain/jungle/sandsweptmarsh/bossman.tdt": [["boss"], 15],
+    "metadata/terrain/jungle/sandsweptmarsh/marsh_exit.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_jungle_town.dds": {
+    "metadata/terrain/jungle/town/jungle_town.tdt": [["portal"], 8],
+    "metadata/terrain/jungle/town/jungle_town_lower_entrance_01.tdt": [["exit"], 4],
+    "metadata/terrain/jungle/town/jungle_town_past_lower_entrance_01.tdt": [["exit"], 4],
+    "metadata/terrain/jungle/town/timedoorpast.tdt": [["portal"], 15],
+    "metadata/terrain/jungle/town/timedoorpresent.tdt": [["portal"], 15]
+  },
+  "minimap/metadata_terrain_jungle_treasurevault_brutalistthickwall.dds": {
+    "metadata/terrain/jungle/treasurevault/brutalistthickwall/brutal_entrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/jungle/treasurevault/brutalistthickwall/brutal_entrance_02.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_jungle_vaalexterior_features_eelarena.dds": {
+    "metadata/terrain/jungle/vaalexterior/features/eelarena/bossarena_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_leagues_expedition_tiles_terrainfeatures.dds": {
+    "metadata/terrain/leagues/expedition/tiles/terrainfeatures/kalguurentrance_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_maps_azmerianranges_tiles.dds": {
+    "metadata/terrain/maps/azmerianranges/tiles/azmerianarena_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_maps_derelict_tiles.dds": {
+    "metadata/terrain/maps/derelict/tiles/derelictmanor_entrance.tdt": [["exit"], 15],
+    "metadata/terrain/maps/derelict/tiles/derelictmanor_entrance_upper.tdt": [["exit"], 15],
+    "metadata/terrain/maps/derelict/tiles/derelictmanor_foyerskylight.tdt": [["waypoint"], 15],
+    "metadata/terrain/maps/derelict/tiles/holton_bossroom.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_maps_sevenwaters_tiles_feature.dds": {
+    "metadata/terrain/maps/sevenwaters/tiles/feature/arena_transition_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_missions_tiles.dds": {
+    "metadata/terrain/missions/tiles/catacombs_entrance_transition_v01_01.tdt": [["exit"], 15],
+    "metadata/terrain/missions/tiles/church_dungeon_entrance_v01_01.tdt": [["exit"], 15],
+    "metadata/terrain/missions/tiles/dungeon_stairs_down_outdoor_v01_01.tdt": [["exit"], 15],
+    "metadata/terrain/missions/tiles/forestcave_entrance_hole_mission_v01_01.tdt": [["exit"], 15],
+    "metadata/terrain/missions/tiles/prison_entrance_inside_01_01.tdt": [["exit"], 15],
+    "metadata/terrain/missions/tiles/spider_hole_entrance_v01_01.tdt": [["exit"], 15],
+    "metadata/terrain/missions/tiles/templeruinforest_stairs_mission_v01_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_woods_areatransitions.dds": {
+    "metadata/terrain/woods/areatransitions/canopycollapsedtransition_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/canopyroadtransition_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/clearfell_oldforest_transition_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/cliff_gate_transition_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/cliffroad_cnr_transition_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/fallentreeareatransition_in.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/fallentreeareatransition_out.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/fallentreeslash_in.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/fallentreeslash_out.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/fallentreewoods_in.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/fallentreewoods_out.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/graveyardtohuntinggrounds_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/oldforest_clearfell_transition_01.tdt": [["exit", "waypoint"], 15],
+    "metadata/terrain/woods/areatransitions/oldforesttogrimtangle_02.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/oldforesttogrimtangle_02_metatile.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/redvale_transition_01_oldforest.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/redvale_transition_01_redvale.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/redvale_transition_02_oldforest.tdt": [["exit"], 15],
+    "metadata/terrain/woods/areatransitions/redvale_transition_02_redvale.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_woods_canopy_features.dds": {
+    "metadata/terrain/woods/canopy/features/canopyarena.tdt": [["boss"], 15],
+    "metadata/terrain/woods/canopy/features/canopyspiretransition_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_woods_features_cairns.dds": {
+    "metadata/terrain/woods/features_cairns/dolmendeazutan_01.tdt": [["boss"], 15],
+    "metadata/terrain/woods/features_cairns/dolmendeazutan_03.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_woods_graveyard_feature.dds": {
+    "metadata/terrain/woods/graveyard/feature/graveyardarena.tdt": [["boss"], 15],
+    "metadata/terrain/woods/graveyard/feature/graveyardtogrimtangle_transition_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/graveyard/feature/mausoleum_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/graveyard/feature/tomb_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/graveyard/feature/tomb_02.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_woods_graveyard_walkwaytrim.dds": {
+    "metadata/terrain/woods/graveyard/walkwaytrim/walkway_cc_waypoint.tdt": [["waypoint"], 15]
+  },
+  "minimap/metadata_terrain_woods_graveyarddungeons_feature.dds": {
+    "metadata/terrain/woods/graveyarddungeons/feature/bitteraltar_01_02.tdt": [["quest"], 15],
+    "metadata/terrain/woods/graveyarddungeons/feature/bitteraltar_03_02.tdt": [["quest"], 15],
+    "metadata/terrain/woods/graveyarddungeons/feature/mausoleumboss_arenafloor.tdt": [["boss"], 15],
+    "metadata/terrain/woods/graveyarddungeons/feature/tombboss_arenafloor.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_woods_graveyarddungeons_transitions.dds": {
+    "metadata/terrain/woods/graveyarddungeons/transitions/mausoleum_secretentrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/graveyarddungeons/transitions/transition_mausoleum_to_graveyard_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/graveyarddungeons/transitions/transition_mausoleum_to_graveyard_02.tdt": [["exit"], 15],
+    "metadata/terrain/woods/graveyarddungeons/transitions/transition_tomb_collapse_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/graveyarddungeons/transitions/transition_tomb_collapse_open_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/graveyarddungeons/transitions/transition_tomb_to_graveyard_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_woods_grimtangle_areatransitions.dds": {
+    "metadata/terrain/woods/grimtangle/areatransitions/grimtangletransitiondown_02.tdt": [["exit"], 15],
+    "metadata/terrain/woods/grimtangle/areatransitions/grimtangletransitionup_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/grimtangle/areatransitions/grimtangletransitionup_02.tdt": [["exit"], 15],
+    "metadata/terrain/woods/grimtangle/areatransitions/introarea.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_woods_grimtangle_feature.dds": {
+    "metadata/terrain/woods/grimtangle/feature/boss_01.tdt": [["boss"], 15],
+    "metadata/terrain/woods/grimtangle/feature/bossarena_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_woods_lumbermill.dds": {
+    "metadata/terrain/woods/lumbermill/encampment_01.tdt": [["portal", "waypoint"], 15],
+    "metadata/terrain/woods/lumbermill/encampmentfront_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_woods_manor_courtyardfeatures.dds": {
+    "metadata/terrain/woods/manor/courtyardfeatures/manor_grandentrance_transition_01.tdt": [["exit"], 3],
+    "metadata/terrain/woods/manor/courtyardfeatures/manor_transition_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/manor/courtyardfeatures/outerwall_transition_01.tdt": [["exit"], 3],
+    "metadata/terrain/woods/manor/courtyardfeatures/outerwall_transition_01_villageside.tdt": [["exit"], 3]
+  },
+  "minimap/metadata_terrain_woods_manor_features.dds": {
+    "metadata/terrain/woods/manor/features/arenabottom_01.tdt": [["boss"], 15],
+    "metadata/terrain/woods/manor/features/chapel_boss_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_woods_manor_interior_features.dds": {
+    "metadata/terrain/woods/manor/interior/features/manor_entrance_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/manor/interior/features/thickwall_areatransition_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/manor/interior/features/thickwall_stairsdown_cc_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_woods_mudburrow.dds": {
+    "metadata/terrain/woods/mudburrow/mudburrow_entrance_thick_v01_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/mudburrow/mudburrow_exit_v01_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/mudburrow/mudburrow_toclearfell_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/mudburrow/mudburrow_waypoint_v01_01.tdt": [["waypoint"], 15],
+    "metadata/terrain/woods/mudburrow/mudburrowdown_exit_v01_01.tdt": [["exit"], 15],
+    "metadata/terrain/woods/mudburrow/mudburrowup_exit_v01_01.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_woods_oldforestwoods_feature.dds": {
+    "metadata/terrain/woods/oldforestwoods/feature/plantboss_01.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_woods_redvalewoods_tmo_dupe.dds": {
+    "metadata/terrain/woods/redvalewoods/tmo_dupe/cvmm_02_waypoint.tdt": [["waypoint"], 15]
+  },
+  "minimap/metadata_terrain_woods_slash.dds": {
+    "metadata/terrain/woods/slash/hagwitcharena_01.tdt": [["boss"], 15],
+    "metadata/terrain/woods/slash/hagwitcharena_02.tdt": [["boss"], 15],
+    "metadata/terrain/woods/slash/hagwitcharena_03.tdt": [["boss"], 15],
+    "metadata/terrain/woods/slash/hagwitcharena_04.tdt": [["boss"], 15],
+    "metadata/terrain/woods/slash/hagwitcharena_05.tdt": [["boss"], 15],
+    "metadata/terrain/woods/slash/hagwitcharena_06.tdt": [["boss"], 15],
+    "metadata/terrain/woods/slash/hagwitcharena_07.tdt": [["boss"], 15]
+  },
+  "minimap/metadata_terrain_woods_village_huts.dds": {
+    "metadata/terrain/woods/village/huts/villagearena_02.tdt": [["boss"], 15],
+    "metadata/terrain/woods/village/huts/villagearena_02_courtyard_side.tdt": [["waypoint"], 15]
+  },
+  "minimap/metadata_terrain_woods_village_roadfields.dds": {
+    "metadata/terrain/woods/village/roadfields/bosstile_01.tdt": [["boss"], 15],
+    "metadata/terrain/woods/village/roadfields/roadfield_transition_endcap.tdt": [["exit"], 15],
+    "metadata/terrain/woods/village/roadfields/roadvillage_areatransition.tdt": [["exit"], 15],
+    "metadata/terrain/woods/village/roadfields/roadvillage_entrance.tdt": [["exit"], 15]
+  },
+  "minimap/metadata_terrain_woods_village_roadfields_feature.dds": {
+    "metadata/terrain/woods/village/roadfields/feature/roadvillage_areatransition.tdt": [["exit"], 15],
+    "metadata/terrain/woods/village/roadfields/feature/roadvillage_areatransition_village_side.tdt": [["exit"], 15],
+    "metadata/terrain/woods/village/roadfields/feature/yurtuna_01.tdt": [["quest"], 15]
+  }
+}
