@@ -18,19 +18,6 @@ from test_auto import fixture
 
 
 class EditorTests(unittest.TestCase):
-    def test_explored_marker_switch(self):
-        editor=self.editor
-        editor.set_options([])
-        self.assertEqual(str(editor.hide_toggle.cget('state')),'disabled')
-        editor.set_options(['terrain_marks'])
-        self.assertEqual(str(editor.hide_toggle.cget('state')),'normal')
-        editor.hide_toggle.invoke()
-        self.assertFalse(editor.value()['hide_explored_landmarks'])
-        editor.query_options.set('explored')
-        self.a.show('options')
-        self.root.update()
-        self.assertTrue(editor.hide_toggle.winfo_ismapped())
-
     def test_update_button_and_failed_install_preserve_editor(self):
         a = self.a
         with patch.object(app.updates,'available',return_value=None):

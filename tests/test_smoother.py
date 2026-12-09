@@ -13,6 +13,16 @@ import smoother
 
 
 class ProfileTests(unittest.TestCase):
+    def test_old_fade_profile_imports_as_permanent_markers(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'profile.json'
+            path.write_text(json.dumps({'format':'poe2-view-profile-3','game':'poe2',
+                'profile':{'options':['terrain_marks'],'hide_explored_landmarks':True}}))
+            p=profile_tools.read_profile(path)
+            self.assertEqual(p['options'],['terrain_marks'])
+            self.assertNotIn('hide_explored_landmarks',p)
+            self.assertGreater(smoother.profile_revision(p),8)
+
     def test_terrain_marks_use_named_regions_only(self):
         import terrain_marks
         atlas = 'minimap/test.dds'

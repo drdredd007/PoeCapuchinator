@@ -17,7 +17,6 @@ subprocess.run(['dotnet','publish',str(helper/'Pack.csproj'),'-c','Release','-r'
                 '-p:PublishSingleFile=true','-p:IncludeNativeLibrariesForSelfExtract=true',
                 '-p:DebugType=none','-o',str(helper/'portable')],check=True)
 data = [(str(root/'analysis'/'campaign_landmarks.json'), 'analysis'),
-        (str(root/'landmark_tiles.hlsl'), '.'),
         (str(root/'install_update.ps1'), '.'),
         (str(root/'view.ico'), '.'), (str(root/'LICENSE.txt'), '.'),
         (str(root/'THIRD_PARTY.md'), '.'), (str(helper/'portable'/'Pack.exe'), 'ggpk/portable')]

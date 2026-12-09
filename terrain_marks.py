@@ -10,13 +10,13 @@ ICON_NAMES = {'exit':'Entrance', 'waypoint':'Waypoint', 'portal':'Portal',
               'boss':'UniqueMonsterAlive', 'quest':'QuestObject'}
 OPACITY = 0.68
 SIDE = 24
-TILE_SHADER = 'shaders/minimap_pixel.hlsl'
 # Two small palettes sampled from the native sprites. Their transport colors
 # identify marked pixels in the terrain pass before fog and terrain opacity.
 WARM = ((12,5,2),(51,35,17),(100,54,12),(159,74,24),(180,101,41),(207,85,40),
         (213,100,37),(217,114,39),(187,136,76),(232,139,61),(221,177,127),(226,209,164))
 COOL = ((2,9,67),(13,38,103),(27,59,121),(52,92,159),(41,130,218),(107,135,183),
         (118,163,217),(77,202,244),(153,198,240),(188,207,238),(203,238,248),(233,246,253))
+GOLD = WARM[:7]+((182,116,44),(217,150,52),(243,186,60),(255,211,89),(255,242,199))
 ENTRY = struct.Struct('<I8H')
 
 
@@ -79,8 +79,8 @@ def rectangles(path, mtp, width, height, targets=None):
     return selected
 
 
-def _sprite_blocks(image, cool):
-    palette = COOL if cool else WARM
+def _sprite_blocks(image, cool, gold=False):
+    palette = GOLD if gold else COOL if cool else WARM
     pixels = list(image.getdata())
     indices = [min(range(len(palette)), key=lambda i: sum((v-c)**2 for v,c in zip(px,palette[i])))
                if px[3] >= 72 else None for px in pixels]
@@ -93,7 +93,8 @@ def _sprite_blocks(image, cool):
                 continue
             lo, hi = min(filled), max(filled)
             levels = (hi, lo, (2*hi+lo)/3, (hi+2*lo)/3)
-            endpoints = [(3+2*v)<<11 | (45<<5 | 31 if cool else 63<<5 | 24) for v in (hi,lo)]
+            color_key = (63<<5 | 13) if gold else (45<<5 | 31) if cool else (63<<5 | 24)
+            endpoints = [(3+2*v)<<11 | color_key for v in (hi,lo)]
             alpha = sum(1 << (3*i) for i,v in enumerate(ids) if v is None)
             selectors = sum(min(range(4),key=lambda j:abs(levels[j]-v)) << (2*i)
                             for i,v in enumerate(ids) if v is not None)
@@ -102,6 +103,40 @@ def _sprite_blocks(image, cool):
     if not blocks:
         raise ValueError('Native minimap icon is empty.')
     return blocks
+
+
+def skill_boss_image(skull):
+    from PIL import Image,ImageDraw
+    result=Image.new('RGBA',(64,64))
+    skull=skull.crop(skull.getchannel('A').getbbox()).resize((44,54),Image.Resampling.LANCZOS)
+    result.alpha_composite(skull,(1,10))
+    draw=ImageDraw.Draw(result)
+    draw.polygon([(49,0),(54,10),(63,15),(54,20),(49,31),(44,20),(33,15),(44,10)],
+                 fill=(53,34,11,255))
+    draw.polygon([(49,4),(52,12),(60,15),(52,18),(49,27),(46,18),(38,15),(46,12)],
+                 fill=(255,209,75,255))
+    draw.line([(46,14),(49,8),(50,14)],fill=(255,248,203,255),width=2)
+    return result
+
+
+def native_boss_cells(texture,rows,names):
+    """Replace only the active encounter icons that have no fixed terrain tile."""
+    import base64
+    from io import BytesIO
+    from PIL import Image
+    if not names or rows.count(ICON_NAMES['boss'])!=1:
+        return {}
+    with Image.open(BytesIO(texture)) as sheet:
+        columns=sheet.width//64
+        y,x=divmod(rows.index(ICON_NAMES['boss']),columns)
+        skull=sheet.crop((64*x,64*y,64*x+64,64*y+64)).convert('RGBA')
+        glyph=base64.b64encode(skill_boss_image(skull).tobytes()).decode('ascii')
+        result={}
+        for name in names:
+            if rows.count(name)==1:
+                y,x=divmod(rows.index(name),columns)
+                result[f'{x},{y}']=glyph
+        return result
 
 
 def sprites(texture, rows):
@@ -120,31 +155,31 @@ def sprites(texture, rows):
                 raise ValueError('Expected one native minimap icon named '+name)
             row, col = divmod(rows.index(name),w//64)
             cell = sheet.crop((col*64,row*64,col*64+64,row*64+64)).convert('RGBA')
+            if kind=='boss':
+                composite=skill_boss_image(cell).resize((SIDE,SIDE),Image.Resampling.LANCZOS)
+                result['boss_skill']=_sprite_blocks(composite,False,gold=True)
             cell = cell.resize((SIDE,SIDE),Image.Resampling.LANCZOS)
             result[kind] = _sprite_blocks(cell,kind in ('portal','waypoint'))
         return result
 
 
-def placements(path, mtp, width, height, targets=None, unit=4):
-    side=SIDE//unit
+def placements(path, mtp, width, height, targets=None):
+    side=SIDE//4
     for (l,t,r,b),kinds in rectangles(path,mtp,width,height,targets):
-        x1,y1,x2,y2=(l+unit-1)//unit,(t+unit-1)//unit,r//unit,b//unit
-        for gap in ((1,0) if unit==8 else (1,)):
-            step=side+gap
-            columns=min(len(kinds),(x2-x1+gap)//step)
-            if columns:
-                rows=(len(kinds)+columns-1)//columns
-                span=rows*step-gap
-                if span<=y2-y1:
-                    break
-        else:
-            raise ValueError('Terrain tile is too small for its landmarks: '+path)
+        x1,y1,x2,y2=(l+3)//4,(t+3)//4,r//4,b//4
+        columns=min(len(kinds),(x2-x1+1)//(side+1))
+        if not columns:
+            raise ValueError('Terrain tile is too narrow for a landmark: '+path)
+        rows=(len(kinds)+columns-1)//columns
+        span=rows*(side+1)-1
+        if span>y2-y1:
+            raise ValueError('Terrain tile is too short for its landmarks: '+path)
         top=(y1+y2-span)//2
         for i,kind in enumerate(kinds):
             row,col=divmod(i,columns)
             cells=min(columns,len(kinds)-row*columns)
-            left=(x1+x2-(cells*step-gap))//2
-            yield left+col*step,top+row*step,kind
+            left=(x1+x2-(cells*(side+1)-1))//2
+            yield left+col*(side+1),top+row*(side+1),kind
 
 
 def dimensions(path, dds, length):
@@ -167,65 +202,6 @@ def draw(path, dds, mtp, icons, targets=None):
     return bytes(out)
 
 
-def _solid_block(alpha, rgb565=0):
-    return struct.pack('<BB6xHHI',alpha,alpha,rgb565,rgb565,0)
-
-
-def explorable_layout(path,mtp,w,h,targets):
-    marks=list(placements(path,mtp,w,h,targets,unit=8))
-    roles=sorted({kind for _,_,kind in marks})
-    if (w&(w-1) or h&(h-1) or max(w,h)>32768 or len(roles)>(w//128)*(h//128)):
-        raise ValueError('Unsupported landmark sheet dimensions: '+path)
-    return marks,roles
-
-
-def draw_explorable(path, dds, mtp, icons, targets=None):
-    w,h=dimensions(path,dds,len(dds))
-    marks,roles=explorable_layout(path,mtp,w,h,targets)
-    if not marks:
-        return dds
-    columns=w//128
-    # Mip 0 keeps the complete original. A block in mip 1 identifies an 8x8
-    # part of a sprite. Mip 2 holds one full-resolution sprite per role.
-    lookup=bytearray(w*h//4)
-    sheet=bytearray(w*h//16)
-    for x,y,kind in marks:
-        first=1+9*roles.index(kind)
-        for dy in range(3):
-            for dx in range(3):
-                offset=16*((y+dy)*(w//8)+x+dx)
-                lookup[offset:offset+16]=_solid_block(first+dy*3+dx)
-    for slot,kind in enumerate(roles):
-        row,col=divmod(slot,columns)
-        for x,y,data in icons[kind]:
-            offset=16*((row*8+1+y)*(w//16)+col*8+1+x)
-            sheet[offset:offset+16]=data
-    # Corner signatures occupy the padding outside the first row of sprites.
-    sheet[:16]=_solid_block((w.bit_length()-1)*16+h.bit_length()-1,0xf81f)
-    corner=16*(w//16-1)
-    sheet[corner:corner+16]=_solid_block(197,0x07ff)
-    header=bytearray(dds[:148])
-    for offset,flags in ((8,0x20000),(108,0x400008)):
-        struct.pack_into('<I',header,offset,struct.unpack_from('<I',dds,offset)[0]|flags)
-    struct.pack_into('<I',header,28,3)
-    return b''.join((header,memoryview(dds)[148:],lookup,sheet))
-
-
-def tile_shader(data):
-    entry=b'float4 RenderTiles('
-    next_entry=b'float4 RenderIcons('
-    sample=b'float4 texcolour = SAMPLE_TEX2D( tilemap_sampler, SamplerLinearClampOffsetNoBias, input.texture_uv );'
-    before,start,rest=data.partition(entry)
-    body,end,after=rest.partition(next_entry)
-    if (not start or not end or entry in rest or body.count(sample)!=1
-            or b'float4 ReadVisibilitySample(' not in before or b'LandmarkTileSample(' in data):
-        raise ValueError('The minimap terrain shader layout has changed.')
-    helper=(Path(__file__).parent/'landmark_tiles.hlsl').read_bytes().replace(b'\r\n',b'\n')
-    newline=b'\r\n' if b'\r\n' in data else b'\n'
-    body=body.replace(sample,sample+newline+b'    texcolour = LandmarkTileSample(input, texcolour);')
-    return before+helper.replace(b'\n',newline)+newline+start+body+end+after
-
-
 def blend(data):
     sample=b'float4 geometry_sample = SAMPLE_TEX2D( geometry_sampler, SamplerLinearClampOffsetNoBias, screen_coord );'
     if data.count(sample)!=1:
@@ -241,16 +217,19 @@ def blend(data):
         '    float3 key = geometry_sample.rgb / max(peak, 0.00001f);',
         '    bool encodedWarm = abs(key.b - 0.774f) < 0.018f && key.g > 0.99f;',
         '    bool encodedCool = abs(key.g - 0.714f) < 0.018f && key.b > 0.99f;',
+        '    bool encodedGold = abs(key.b - 0.419f) < 0.018f && key.g > 0.99f;',
+        '    bool gold = (abs(key.b - 0.147f) < 0.016f && key.g > 0.99f) || encodedGold;',
         '    bool warm = (abs(key.b - 0.565f) < 0.027f && key.g > 0.99f) || encodedWarm;',
         '    bool cool = (abs(key.g - 0.468f) < 0.027f && key.b > 0.99f) || encodedCool;',
-        '    if (geometry_sample.a > 0.65f && peak > 0.20f && key.r < 0.84f && (warm || cool))',
+        '    if (geometry_sample.a > 0.65f && peak > 0.20f && key.r < 0.84f && (warm || cool || gold))',
         '    {',
         '        static const float3 warmColors[12] = {'+colors(WARM)+'};',
         '        static const float3 coolColors[12] = {'+colors(COOL)+'};',
-        '        float encoded = (encodedWarm || encodedCool) ? key.r : (1.055f * pow(max(key.r,0.0f), 1.0f/2.4f) - 0.055f);',
+        '        static const float3 goldColors[12] = {'+colors(GOLD)+'};',
+        '        float encoded = (encodedWarm || encodedCool || encodedGold) ? key.r : (1.055f * pow(max(key.r,0.0f), 1.0f/2.4f) - 0.055f);',
         '        int i = (int)clamp(round((31.0f*encoded-3.0f)*0.5f),0.0f,11.0f);',
         f'        float alpha = {OPACITY:.2f}f * geometry_sample.a;',
-        '        return OutputSDR(float4((warm ? warmColors[i] : coolColors[i]) * alpha, alpha), sdr_scale);',
+        '        return OutputSDR(float4((gold ? goldColors[i] : warm ? warmColors[i] : coolColors[i]) * alpha, alpha), sdr_scale);',
         '    }',
     ]
     newline=b'\r\n' if b'\r\n' in data else b'\n'

@@ -46,8 +46,6 @@ def read_profile(path):
 def save_profile(path,profile):
     data=smoother.profile(profile)
     fmt='poe2-view-profile-2' if data['entrance_only'] else 'poe2-view-profile-1'
-    if 'terrain_marks' in data['options'] and data['hide_explored_landmarks']:
-        fmt='poe2-view-profile-3'
     engine.atomic_json(Path(path),{'format':fmt,'game':'poe2','profile':data})
 
 
@@ -115,7 +113,6 @@ PARAMS = {
         ('beam_rgb','beam_rgb','#RRGGBB')),
 }
 NUMERIC = {'pointer_distance'}
-HIDE_EXPLORED_LABEL = 'Hide custom markers in explored areas'
 
 
 class ProfileEditor:
@@ -126,7 +123,6 @@ class ProfileEditor:
         self.vars = {key: tk.BooleanVar(value=key in self.p['options']) for key in smoother.OPTIONS}
         self.params = {key: tk.StringVar(value=self.p[key]) for fields in PARAMS.values() for key, _, _ in fields}
         self.entrance_only = tk.BooleanVar(value=self.p['entrance_only'])
-        self.hide_explored = tk.BooleanVar(value=self.p['hide_explored_landmarks'])
         self.groups = []
         self.atlas_frame = None
         self.count = tk.StringVar()
@@ -143,12 +139,10 @@ class ProfileEditor:
         for v in self.params.values():
             v.trace_add('write', self.app.schedule_save)
         self.entrance_only.trace_add('write', self.app.schedule_save)
-        self.hide_explored.trace_add('write', self.app.schedule_save)
         self.changed_options()
 
     def changed_options(self, *_):
         selected = {k for k,v in self.vars.items() if v.get()}
-        self.hide_toggle.configure(state='normal' if 'terrain_marks' in selected else 'disabled')
         name = next((name for name,options in smoother.PRESETS.items() if selected==set(options)),None)
         self.presets.set(name or ('Custom' if selected else 'No effects'))
         self.count.set(f'Selected effects: {len(selected)} / {len(self.vars)}')
@@ -191,16 +185,7 @@ class ProfileEditor:
             grid.pack(fill='x')
             for col in (0, 1):
                 grid.columnconfigure(col, weight=1, uniform='effects')
-            rows = []
-            for key in keys:
-                if key=='terrain_marks':
-                    widget=ttk.Frame(grid,style='Card.TFrame')
-                    ui.toggle(widget,OPTION_LABELS[key],self.vars[key]).pack(fill='x')
-                    self.hide_toggle=ui.toggle(widget,HIDE_EXPLORED_LABEL,self.hide_explored)
-                    self.hide_toggle.pack(fill='x',padx=(16,0))
-                else:
-                    widget=ui.toggle(grid,OPTION_LABELS[key],self.vars[key])
-                rows.append((key,widget))
+            rows = [(key, ui.toggle(grid, OPTION_LABELS[key], self.vars[key])) for key in keys]
             self.groups.append((title, card, rows))
         self.filter_options()
 
@@ -210,8 +195,7 @@ class ProfileEditor:
         self.no_matches.pack_forget()
         for title, card, rows in self.groups:
             card.pack_forget()
-            shown = [(k,w) for k,w in rows if q in ' '.join((title,OPTION_LABELS[k],smoother.OPTIONS[k],k,
-                     HIDE_EXPLORED_LABEL if k=='terrain_marks' else '')).casefold()]
+            shown = [(k, w) for k, w in rows if q in (title+' '+OPTION_LABELS[k]+' '+smoother.OPTIONS[k]+' '+k).casefold()]
             for _, widget in rows:
                 widget.grid_forget()
             if shown:
@@ -280,7 +264,6 @@ class ProfileEditor:
         self.stage_text()
         values = dict(self.p)
         values['entrance_only'] = self.entrance_only.get()
-        values['hide_explored_landmarks'] = self.hide_explored.get()
         values['options'] = [k for k, v in self.vars.items() if v.get()]
         for key, box in self.filters.items():
             values[key] = [s for s in box.get('1.0','end-1c').splitlines() if s.strip()]
@@ -304,7 +287,6 @@ class ProfileEditor:
         self.reset_resources()
         self.p = loaded
         self.entrance_only.set(loaded['entrance_only'])
-        self.hide_explored.set(loaded['hide_explored_landmarks'])
         self.set_options(loaded['options'])
         for key, var in self.params.items():
             var.set(loaded[key])

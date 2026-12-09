@@ -6,7 +6,47 @@ import struct
 import terrain_marks
 
 
-REVISION = 7
+REVISION = 9
+MAP_PINS = 'data/balance/mappins.datc64'
+SILVERFIST_ICON = 'metadata/monsters/quadrilla/objects/bossroomminimapicon.ot'
+# Only an encounter-specific terrain tile can carry a permanent reward badge.
+# The pin's completion description is read from the installed English table.
+SKILL_ARENAS = {
+    'G1_11_CrowbellSlain': ('act1/1_11', 'woods/features_cairns/',
+                            ('cairnbrecon','dolmendeazutan_01','dolmendeazutan_03')),
+    'G2_4_1_KabalaSlain': ('act2/2_4','desert/buriedcity/features/',('queenkabalaroom_01',)),
+    'G4_4_2_YamaBossSlain': ('act4/4_4_2','islands/tiles/coraldungeon/thickwall/coralsinkhole/arena/',('yamaarena_01',)),
+    'P1_5_BossComplete': ('act4_interlude/part1/p1_5','interlude/part1/p1_5/',('holten_prison_bossroom',)),
+    'P3_4_BossComplete': ('act4_interlude/part3/p3_4','interlude/part3/p3_4/',('cave_bossroom',)),
+}
+QUEST_ACTORS = {
+    'metadata/terrain/gallows/act1/1_13/objects/renlystools',
+    'metadata/terrain/gallows/act1/1_13_2/objects/blacksmithchest',
+    'metadata/questobjects/four_act1/graveyardbitterguytrigger',
+}
+
+
+def skill_boss_pins(data):
+    count = struct.unpack_from('<I',data)[0] if len(data)>=4 else 0
+    table_end = 4+202*count
+    if not count or data[table_end:table_end+8]!=b'\xbb'*8:
+        raise ValueError('Unknown MapPins layout')
+    def field(row,offset):
+        pos = table_end + struct.unpack_from('<Q',data,row+offset)[0]
+        if not table_end+8<=pos<len(data):
+            return ''
+        end=pos
+        while end+1<len(data) and data[end:end+2]!=b'\0\0':
+            end+=2
+        return data[pos:end].decode('utf-16le')
+    pins=set()
+    for row in range(4,table_end,202):
+        if ('passive skill points' in field(row,48).lower()
+                and field(row,124).startswith('WorldMapContentBoss')):
+            pins.add(field(row,0))
+    return pins
+
+
 AREA = re.compile(r'^metadata/terrain/gallows/((?:act\d+(?:_interlude)?|interlude)/.+?)/')
 TAG_ROLES = {
     'waypoint': 'waypoint', 'townportal': 'portal', 'timeportal': 'portal',
@@ -45,6 +85,10 @@ def tile_strings(raw):
 
 
 def actor_role(name):
+    if name in QUEST_ACTORS:
+        return 'quest'
+    if name.startswith('metadata/monsters/') and name.endswith('/bossroomminimapicon'):
+        return 'boss'
     if name.startswith('metadata/chests/questchests/') and not name.endswith(('spawner','trigger','controller')):
         return 'quest'
     if name.startswith('metadata/questobjects/') and (name.endswith(('/treeofsoulsroots','/watergoddess_fire')) or
@@ -99,7 +143,7 @@ def room_feature(tile,tag,kind):
     cues={'exit':r'entrance|areatransition|area_transition|exit',
           'boss':r'boss|arena', 'waypoint':r'waypoint',
           'portal':r'portal|time_door|timedoor',
-          'quest':r'quest|altar|yurt|ritual|shrine|sacrifice|lute'}
+          'quest':r'quest|altar|yurt|ritual|shrine|sacrifice|lute|blacksmith'}
     leaf=tile.rsplit('/',1)[-1]
     if re.search(r'wall|pillar|cliffborder|courtyard_side|bannister|_closed|_blank',leaf):
         return False
@@ -154,7 +198,7 @@ def room_evidence(text):
     return tags,found
 
 
-def discover(index, base, live, log=lambda s:None, reviewed=None, hide_explored=False):
+def discover(index, base, live, log=lambda s:None, reviewed=None):
     paths = {p for p in index.paths() if p.endswith(('.tdt','.tst','.tmd','.arm','.mtp','.dds'))}
     cache = {}
     skipped = defaultdict(list)
@@ -252,11 +296,28 @@ def discover(index, base, live, log=lambda s:None, reviewed=None, hide_explored=
     for (area,tag,kind),count in proofs.items():
         if area not in unreadable_rooms and count==uses[area,tag]:
             for tile in tag_tiles[tag] & zones[area]:
-                if room_feature(tile,tag,kind):
+                graveyard_object = (area=='act1/1_7' and kind=='quest' and (tag,tile) in {
+                    ('arena','metadata/terrain/woods/graveyard/feature/graveyardarena.tdt'),
+                    ('grimtangle','metadata/terrain/woods/graveyard/feature/graveyardtogrimtangle_transition_01.tdt')})
+                if graveyard_object or room_feature(tile,tag,kind):
                     room_tiles[tile,kind].add(area)
     for (tile,kind),areas in room_tiles.items():
-        if tile not in known and all(area in areas for area,group in zones.items() if tile in group):
+        if all(area in areas for area,group in zones.items() if tile in group):
             roles[tile].add(kind)
+    pins=set()
+    for _,raw in resources([MAP_PINS]):
+        try:
+            pins=skill_boss_pins(raw)
+        except ValueError as exc:
+            skipped['unreadable_reward_table'].append(str(exc))
+    for pin,(area,folder,stems) in SKILL_ARENAS.items():
+        if pin not in pins:
+            continue
+        for stem in stems:
+            tile='metadata/terrain/'+folder+stem+'.tdt'
+            if {z for z,group in zones.items() if tile in group}=={area}:
+                roles[tile].discard('boss')
+                roles[tile].add('boss_skill')
     candidates = {t:sorted(k) for t,k in roles.items() if k}
     log('Validating landmark rotations and atlas regions…')
     sheets = {p for p in paths if p.startswith('minimap/') and p.endswith('.dds')}
@@ -281,10 +342,7 @@ def discover(index, base, live, log=lambda s:None, reviewed=None, hide_explored=
                     targets.setdefault(t,[candidates[t],0])[1] |= 1<<turn
             if not targets:
                 continue
-            if hide_explored:
-                terrain_marks.explorable_layout(atlas,raw,w,h,targets)
-            else:
-                list(terrain_marks.placements(atlas,raw,w,h,targets))
+            list(terrain_marks.placements(atlas,raw,w,h,targets))
             if atlas in atlases or atlas in multiple:
                 multiple.add(atlas)
                 atlases.pop(atlas,None)
@@ -300,7 +358,14 @@ def discover(index, base, live, log=lambda s:None, reviewed=None, hide_explored=
         used = group & marked
         by_zone[area] = {'tiles':len(used),'roles':dict(Counter(k for t in used for k in candidates[t])),
                          'unmapped_candidates':sorted((group & candidates.keys())-marked)}
+    native_icons=[]
+    if 'G3_3_SilverbackSlain' in pins and 'act3/3_3' in zones:
+        for _,raw in resources([SILVERFIST_ICON]):
+            if re.search(r'^\s*icon\s*=\s*"SilverbackBlackfistBossActive"\s*$',resource_text(raw),re.M):
+                native_icons.append('SilverbackBlackfistBossActive')
     report = {'scanner_revision':REVISION,'atlases':len(atlases),'tiles':len(marked),
+              'skill_boss_pins':sorted(pins),
+              'native_skill_boss_icons':native_icons,
               'zones':by_zone,'skipped':{key:sorted(set(items)) for key,items in skipped.items() if items},
               'roles':dict(Counter(k for t in marked for k in candidates[t]))}
     return atlases,report
