@@ -4,11 +4,16 @@ import re
 import struct
 
 import terrain_marks
+import catalog
 
 
-REVISION = 9
+REVISION = 10
 MAP_PINS = 'data/balance/mappins.datc64'
 SILVERFIST_ICON = 'metadata/monsters/quadrilla/objects/bossroomminimapicon.ot'
+NATIVE_REWARD_ICONS = {
+    'G3_3_SilverbackSlain': ('act3/3_3', SILVERFIST_ICON, 'SilverbackBlackfistBossActive'),
+    'G6_5_BossDone': ('act6/6_5', 'metadata/terrain/gallows/act6/6_5/objects/bossroomminimapicon.ot', 'G6_5_BossActive'),
+}
 # Only an encounter-specific terrain tile can carry a permanent reward badge.
 # The pin's completion description is read from the installed English table.
 SKILL_ARENAS = {
@@ -16,6 +21,8 @@ SKILL_ARENAS = {
                             ('cairnbrecon','dolmendeazutan_01','dolmendeazutan_03')),
     'G2_4_1_KabalaSlain': ('act2/2_4','desert/buriedcity/features/',('queenkabalaroom_01',)),
     'G4_4_2_YamaBossSlain': ('act4/4_4_2','islands/tiles/coraldungeon/thickwall/coralsinkhole/arena/',('yamaarena_01',)),
+    'G5_4_BossDone': ('act5/5_4','oriath/denofpleasure/features/',('den_pleasuredaddy_02',)),
+    'G5_6_BossDone': ('act5/5_6','oriath/arena/feature/',('arenaarena_01',)),
     'P1_5_BossComplete': ('act4_interlude/part1/p1_5','interlude/part1/p1_5/',('holten_prison_bossroom',)),
     'P3_4_BossComplete': ('act4_interlude/part3/p3_4','interlude/part3/p3_4/',('cave_bossroom',)),
 }
@@ -24,13 +31,21 @@ QUEST_ACTORS = {
     'metadata/terrain/gallows/act1/1_13_2/objects/blacksmithchest',
     'metadata/questobjects/four_act1/graveyardbitterguytrigger',
 }
+EXIT_TILE_NAMES = {
+    'tower_exit': {'domeslookouttower_01.tdt','altgt_domeslookouttower_01.tdt'},
+    'gatehouse_lower': {'town_gatehouse_lower_01.tdt'},
+    'gatehouse_upper_right': {'town_gatehouse_upper_right_01.tdt'},
+    'cathedral_heart': {'cathedralheart_01.tdt'},
+    'large_wakeup_scene': {'large_wakeup_scene_01.tdt'},
+}
 
 
 def skill_boss_pins(data):
     count = struct.unpack_from('<I',data)[0] if len(data)>=4 else 0
-    table_end = 4+202*count
-    if not count or data[table_end:table_end+8]!=b'\xbb'*8:
+    width = next((w for w in (202,226) if count and data[4+w*count:12+w*count]==b'\xbb'*8),None)
+    if width is None:
         raise ValueError('Unknown MapPins layout')
+    table_end = 4+width*count
     def field(row,offset):
         pos = table_end + struct.unpack_from('<Q',data,row+offset)[0]
         if not table_end+8<=pos<len(data):
@@ -40,7 +55,7 @@ def skill_boss_pins(data):
             end+=2
         return data[pos:end].decode('utf-16le')
     pins=set()
-    for row in range(4,table_end,202):
+    for row in range(4,table_end,width):
         if ('passive skill points' in field(row,48).lower()
                 and field(row,124).startswith('WorldMapContentBoss')):
             pins.add(field(row,0))
@@ -101,6 +116,8 @@ def actor_role(name):
     if re.fullmatch(r'(?:force:)?mapboss\d*',name):
         return 'boss'
     if re.fullmatch(r'entrance\d*',name) or name in ('metadata/miscellaneousobjects/areatransition',
+                                                     'metadata/miscellaneousobjects/areatransition_animate',
+                                                     'metadata/miscellaneousobjects/areatransition_animate_toggleable',
                                                      'metadata/miscellaneousobjects/shipropeladdertransition'):
         return 'exit'
     return None
@@ -147,6 +164,10 @@ def room_feature(tile,tag,kind):
     leaf=tile.rsplit('/',1)[-1]
     if re.search(r'wall|pillar|cliffborder|courtyard_side|bannister|_closed|_blank',leaf):
         return False
+    if kind=='exit':
+        # Called only for a tag whose every room use placed an exit in this
+        # exact cell. Dream entrances also use tags like pathtransition or bridge_mid.
+        return leaf in EXIT_TILE_NAMES.get(tag,()) or bool(re.search(r'entrance|transition|exit',leaf))
     return bool(re.search(cues[kind],tag) and re.search(cues[kind],leaf))
 
 
@@ -322,6 +343,8 @@ def discover(index, base, live, log=lambda s:None, reviewed=None):
     log('Validating landmark rotations and atlas regions…')
     sheets = {p for p in paths if p.startswith('minimap/') and p.endswith('.dds')}
     atlas_refs = index.records(sheets,optional=sheets)
+    packs=catalog.texture_indexes(base,live,getattr(index,'hash',None))
+    pack_refs=[(pack,pack.records(sheets,optional=sheets)) for pack in packs]
     atlases = {}
     multiple = set()
     for p,raw in resources(p for p in paths if p.startswith('minimap/') and p.endswith('.mtp')):
@@ -329,11 +352,16 @@ def discover(index, base, live, log=lambda s:None, reviewed=None):
             atlas, rows = terrain_marks.atlas_index(raw,p)
             if not any(row[0] in candidates for row in rows):
                 continue
-            if atlas not in atlas_refs:
+            sources=[(pack,refs[atlas]) for pack,refs in pack_refs if atlas in refs]
+            if atlas in atlas_refs:
+                sources.insert(0,(index,atlas_refs[atlas]))
+            if not sources:
                 raise ValueError('Missing indexed DDS')
-            ref = atlas_refs[atlas]
-            head = index.read(ref,base,live,cache,limit=148)
-            w,h = terrain_marks.dimensions(atlas,head,ref[3])
+            sizes={terrain_marks.dimensions(atlas,table.read(ref,base,live,cache,limit=148),ref[3])
+                   for table,ref in sources}
+            if len(sizes)!=1:
+                raise ValueError('Different atlas sizes in installed quality packs')
+            w,h=sizes.pop()
             targets = {}
             for t,turn,_,_,top,left,right,bottom,_ in rows:
                 if t in candidates and right<=w and bottom<=h:
@@ -348,6 +376,10 @@ def discover(index, base, live, log=lambda s:None, reviewed=None):
                 atlases.pop(atlas,None)
                 raise ValueError('Multiple indices for atlas')
             atlases[atlas] = {'index':p,'tiles':targets}
+            if sources[0][0] is not index:
+                atlases[atlas]['pack_only']=True
+            if any(table is not index for table,_ in sources):
+                atlases[atlas]['packs']=[table.filename for table,_ in sources if table is not index]
         except ValueError as exc:
             skipped['unsupported_atlas'].append(f'{p} ({exc})')
     marked = {t for group in atlases.values() for t in group['tiles']}
@@ -359,10 +391,11 @@ def discover(index, base, live, log=lambda s:None, reviewed=None):
         by_zone[area] = {'tiles':len(used),'roles':dict(Counter(k for t in used for k in candidates[t])),
                          'unmapped_candidates':sorted((group & candidates.keys())-marked)}
     native_icons=[]
-    if 'G3_3_SilverbackSlain' in pins and 'act3/3_3' in zones:
-        for _,raw in resources([SILVERFIST_ICON]):
-            if re.search(r'^\s*icon\s*=\s*"SilverbackBlackfistBossActive"\s*$',resource_text(raw),re.M):
-                native_icons.append('SilverbackBlackfistBossActive')
+    for pin,(area,path,name) in NATIVE_REWARD_ICONS.items():
+        if pin in pins and area in zones:
+            for _,raw in resources([path]):
+                if re.search(r'^\s*icon\s*=\s*"'+re.escape(name)+r'"\s*$',resource_text(raw),re.M):
+                    native_icons.append(name)
     report = {'scanner_revision':REVISION,'atlases':len(atlases),'tiles':len(marked),
               'skill_boss_pins':sorted(pins),
               'native_skill_boss_icons':native_icons,

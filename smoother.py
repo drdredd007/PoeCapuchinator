@@ -355,7 +355,11 @@ def apply(base, live, stage, manifest, p, log, idx=None, atlases=None, report=No
     markers=bool(MARKER_OPTIONS.intersection(p['options']))
     required={ICONS} if markers else set()
     atlas_indices={path:atlases[path]['index'] for path,kind in found.items() if kind=='terrain_marks'}
-    required.update(atlas_indices)
+    for path in atlas_indices:
+        if atlases[path].get('pack_only'):
+            del found[path]
+        else:
+            required.add(path)
     required.update(atlas_indices.values())
     if atlas_indices:
         required.update((ICONS,terrain_marks.ICON_TEXTURE))
@@ -367,7 +371,8 @@ def apply(base, live, stage, manifest, p, log, idx=None, atlases=None, report=No
     if markers and p['marker_icon'] not in {name for _,name in icon_rows(idx.read(records[ICONS],base,live))}:
         raise ValueError('The current client has no icon named '+p['marker_icon'])
     target=manifest['resources']['blending']['bundle']
-    donors=[target]+[path for path in manifest['files'] if path!=target and path.endswith('.bundle.bin')]
+    core_donors={r['bundle'] for r in manifest['resources'].values()}
+    donors=[target]+[path for path in manifest['files'] if path!=target and path in core_donors]
     donor_ids={row[0]:i for i,row in enumerate(idx.bundles) if row[0] in donors}
     index_path=stage/'_.index.bin'
     ih,chunks=engine.split_bundle(index_path.read_bytes())
@@ -436,6 +441,51 @@ def apply(base, live, stage, manifest, p, log, idx=None, atlases=None, report=No
                 write(idx.bundles[donor_ids[donor]][2],struct.pack('<I',writer.length))
     for k,data in changed_chunks.items():chunks[k]=engine.raw_block(data)
     if changed_chunks:index_path.write_bytes(engine.assemble(ih,chunks,ih[0]))
+    if atlas_indices:
+        for pack in catalog.texture_indexes(base,live,idx.hash):
+            paths={path for path in atlas_indices if pack.filename in atlases[path].get('packs',())}
+            if paths:
+                changed['written']+=apply_texture_pack(pack,paths,idx,records,atlases,icons,base,live,stage,cache)
     log(f"Changed resources: {changed['written']}. Skipped due to format: {changed['unknown']}.")
     return changed
+
+
+def apply_texture_pack(pack,paths,index,records,atlases,icons,base,live,stage,cache):
+    import engine
+    raw=bytearray(pack.raw)
+    refs=pack.records(paths)
+    with ExitStack() as stack:
+        writers={}
+        for path,ref in sorted(refs.items(),key=lambda item:item[1][1:3]):
+            data=pack.read(ref,base,live,cache)
+            atlas=atlases[path]
+            mtp=index.read(records[atlas['index']],base,live,cache)
+            marked=terrain_marks.draw(path,data,mtp,icons,atlas['tiles'])
+            for donor in pack.donors:
+                if donor not in writers:
+                    name,expected,_=pack.bundles[donor]
+                    writer=stack.enter_context(BundleAppend(stage/name))
+                    if writer.length!=expected:
+                        raise ValueError('Texture bundle differs from its index: '+name)
+                    writers[donor]=writer
+                writer=writers[donor]
+                padding=(ref[2]-writer.length)%writer.block_size
+                if writer.length+padding+len(marked)<=reader.MAX_RAW:
+                    break
+            else:
+                raise ValueError('Landmark textures exceed the installed quality pack capacity.')
+            offset=writer.add(marked,data,cache[pack.bundles[ref[1]][0]],ref[2])
+            struct.pack_into('<III',raw,ref[0]+8,donor,offset,len(marked))
+        for donor,writer in writers.items():
+            writer.finish()
+            struct.pack_into('<I',raw,pack.bundles[donor][2],writer.length)
+    target=stage/pack.filename
+    header,chunks=engine.split_bundle(target.read_bytes())
+    step=header[10]
+    for i,start in enumerate(range(0,len(raw),step)):
+        block=raw[start:start+step]
+        if block!=pack.raw[start:start+step]:
+            chunks[i]=engine.raw_block(bytes(block))
+    target.write_bytes(engine.assemble(header,chunks,len(raw)))
+    return len(refs)
 

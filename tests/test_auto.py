@@ -86,6 +86,20 @@ class AutoTests(unittest.TestCase):
   engine.operate(self.root,True,True,1.6);current=fixture(self.root,2,bad=True)
   with self.assertRaises(ValueError):engine.operate(self.root,True,True,1.6)
   engine.verify(self.root,current)
+ def test_steam_update_cannot_adopt_still_modified_texture_pack(self):
+  engine.operate(self.root,True,True)
+  store=self.root/engine.STORE
+  state=engine.read_state(store)
+  rel='_.index.high.bin'
+  (self.root/rel).write_bytes(b'old patched side index')
+  state['original_hashes'][rel]=hashlib.sha256(b'old untouched side index').hexdigest()
+  state['hashes'][rel]=engine.digest(self.root/rel)
+  engine.atomic_json(store/'state.json',state)
+  current=fixture(self.root,2)
+  with self.assertRaisesRegex(ValueError,'previously modified texture pack'):
+   engine.operate(self.root,True,True)
+  engine.verify(self.root,current|{rel:state['hashes'][rel]})
+  self.assertEqual(engine.read_state(store),state)
  def test_refuse_stale_restore(self):
   engine.operate(self.root,True,True,1.6);current=fixture(self.root,2)
   with self.assertRaises(ValueError):engine.operate(self.root,restore=True)

@@ -152,6 +152,10 @@ def build(base, destination, manifest, assets, zoom_on, reveal_on, zoom, landmar
         new_chunks=chunks[:-1]+[raw_block(bytes(joined[i:i+h[10]])) for i in range(0,len(joined),h[10])]
         target.write_bytes(assemble(h,new_chunks,size))
     for i in touched:compressed[i]=raw_block(bytes(blocks[i]))
+    for rel in manifest['files'].keys()-grouped.keys()-{'_.index.bin'}:
+        target=destination/rel
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(base/rel,target)
     if touched:(destination/'_.index.bin').write_bytes(assemble(ih,compressed,ih[0]))
     else:shutil.copyfile(base/'_.index.bin',destination/'_.index.bin')
 
@@ -231,6 +235,10 @@ def read_state(store):
     for rel,h in state['hashes'].items():
         reader.safe_relative(rel)
         if not isinstance(h,str) or not re.fullmatch('[0-9a-f]{64}',h): raise ValueError('Invalid backup hash.')
+    originals=state.get('original_hashes')
+    if 'original_hashes' in state and (not isinstance(originals,dict) or originals.keys()!=state['hashes'].keys()
+            or any(not isinstance(h,str) or not re.fullmatch('[0-9a-f]{64}',h) for h in originals.values())):
+        raise ValueError('Invalid original backup file list.')
     return state
 
 
@@ -251,6 +259,12 @@ def baseline(root,store,state,restore,log):
             raise ValueError('Game files changed after applying the profile. Restoring this backup would overwrite the Steam update.')
         if digest(root/'_.index.bin')==state['hashes']['_.index.bin']:
             raise ValueError('The bundles changed while the index stayed the same. Wait for Steam to finish updating or verify the game files.')
+        for rel,original in state.get('original_hashes',{}).items():
+            reader.safe_relative(rel)
+            if rel.lower().startswith(('_.index.high.','_.index.low.','highq/','lowq/')):
+                previous=state['hashes'].get(rel)
+                if previous and previous!=original and (root/rel).is_file() and digest(root/rel)==previous:
+                    raise ValueError('A previously modified texture pack is still installed. Verify the game files in Steam before applying the profile: '+rel)
         log('Game files have changed. Checking compatibility…')
     m,a=reader.prepare(root,log)
     return root,m,a,True
@@ -272,7 +286,8 @@ def inspect(root,log=lambda s:None):
     validate_templates(m,a,1.6)
     previous=smoother.profile(state.get('profile')) if state else smoother.profile()
     has_marks='terrain_marks' in previous['options']
-    refresh=has_marks and (fresh or state.get('profile_revision')!=smoother.profile_revision(previous))
+    refresh=has_marks and (fresh or state.get('profile_revision')!=smoother.profile_revision(previous)
+                           or any(name not in state['hashes'] for _,name in catalog.installed_texture_indexes(root)))
     message='Compatible. Resources found and verified.'
     if refresh:
         message+=' Campaign landmarks are due for refresh.'
@@ -308,9 +323,32 @@ def operate(root, zoom_on=False, reveal_on=False, zoom=1.6, restore=False, log=l
         if restore and state is None:
             log('This editor has no changes to restore.');return
         if not restore:validate_templates(m,a,zoom)
+        # Side indexes have independent bundle IDs. Track their indexes and
+        # native donors in the same journal as the primary files.
+        if not fresh and 'original_hashes' not in state:
+            state['original_hashes']={p:x['sha256'] for p,x in m['files'].items()}
+        tracked=set(state['original_hashes']) if state and not fresh else set()
+        extras=tracked-m['files'].keys()
+        if not restore and 'terrain_marks' in profile['options']:
+            for pack in catalog.texture_indexes(base,root):
+                extras.update(pack.bundles[i][0] for i in pack.donors)
+                extras.add(pack.filename)
+        expanded=False
+        for rel in sorted(extras):
+            source=base/rel if rel in tracked else root/rel
+            info={'sha256':digest(source),'size':source.stat().st_size}
+            m['files'][rel]=info
+            if not fresh and rel not in tracked:
+                dst=base/rel
+                dst.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(source,dst)
+                verify(base,{rel:info})
+                state['original_hashes'][rel]=info['sha256']
+                state['hashes'][rel]=info['sha256']
+                expanded=True
         revision=smoother.profile_revision(profile)
         old_options=(state.get('profile') or {}).get('options',[]) if state else []
-        if (not fresh and not restore and not smoother.RETIRED_OPTIONS.intersection(old_options)
+        if (not fresh and not expanded and not restore and not smoother.RETIRED_OPTIONS.intersection(old_options)
             and state.get('profile_revision',1)==revision and state.get('zoom_on')==zoom_on and
             state.get('reveal_on')==reveal_on and smoother.profile(state.get('profile'))==profile and (not zoom_on or state.get('zoom')==zoom)):
             log('These settings are already applied. '+state.get('campaign_summary',''));return

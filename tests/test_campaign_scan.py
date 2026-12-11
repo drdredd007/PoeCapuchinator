@@ -2,10 +2,15 @@ import struct
 import unittest
 from pathlib import Path
 import sys
+import shutil
+import tempfile
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import campaign_scan
 import terrain_marks
+import catalog
+import smoother
+from test_auto import pack
 
 
 class FixtureIndex:
@@ -37,6 +42,8 @@ class CampaignTests(unittest.TestCase):
             body.extend(row)
         data=struct.pack('<I',3)+body+tail
         self.assertEqual(campaign_scan.skill_boss_pins(data),{'boss'})
+        extended=b''.join(body[pos:pos+202]+bytes(24) for pos in range(0,len(body),202))
+        self.assertEqual(campaign_scan.skill_boss_pins(struct.pack('<I',3)+extended+tail),{'boss'})
         with self.assertRaises(ValueError):
             campaign_scan.skill_boss_pins(data[1:])
 
@@ -103,6 +110,53 @@ class CampaignTests(unittest.TestCase):
         self.data[self.sheet]=bytes(148)
         with self.assertRaisesRegex(ValueError,'No verified landmark regions'):
             campaign_scan.discover(FixtureIndex(self.data),None,None,reviewed={})
+
+    def test_quality_packs_use_independent_offsets_and_restore_sources(self):
+        primary=FixtureIndex(dict(self.data))
+        original=primary.data.pop(self.sheet)
+        # 1.0 lists the atlas name in the primary directory, its record in the quality index.
+        primary.paths=lambda: iter(self.data)
+        primary.hash=lambda path: 100 if path==self.sheet else 101
+        unrelated='minimap/unchanged.dds'
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp)/'original'
+            stage=Path(temp)/'stage'
+            for quality,prefix in (('High',b'high'),('Low',b'low')):
+                name=(quality+'Q/Streaming/minimap_0').encode()
+                bundle=root/(name.decode()+'.bundle.bin')
+                bundle.parent.mkdir(parents=True)
+                bundle.write_bytes(pack(prefix+original))
+                raw=struct.pack('<2I',1,len(name))+name+struct.pack('<2I',len(prefix)+len(original),2)
+                raw+=catalog.FILE.pack(100,0,len(prefix),len(original))+catalog.FILE.pack(101,0,0,len(prefix))
+                (root/('_.index.'+quality.lower()+'.bin')).write_bytes(pack(raw))
+            shutil.copytree(root,stage)
+            groups,_=campaign_scan.discover(primary,root,root,reviewed={})
+            atlas=groups[self.sheet]
+            self.assertTrue(atlas['pack_only'])
+            self.assertEqual(set(atlas['packs']),{'_.index.high.bin','_.index.low.bin'})
+            icons={role:[(3,3,b'\xff'*16)] for role in ('quest','exit')}
+            expected=terrain_marks.draw(self.sheet,original,self.data[self.mtp],icons,atlas['tiles'])
+            self.assertNotEqual(original,expected)
+            paths={self.sheet,unrelated}
+            for table in catalog.texture_indexes(root,root,primary.hash):
+                refs=table.records(paths)
+                smoother.apply_texture_pack(table,{self.sheet},primary,primary.records([self.mtp]),groups,icons,root,root,stage,{})
+                out=catalog.TextureIndex(stage/table.filename,table.filename.split('.')[2],primary.hash)
+                new=out.records(paths)
+                self.assertEqual(out.read(new[self.sheet],stage,stage),expected)
+                self.assertEqual(new[unrelated],refs[unrelated])
+                self.assertEqual(out.read(new[unrelated],stage,stage),table.read(refs[unrelated],root,root))
+                self.assertEqual(table.read(refs[self.sheet],root,root),original)
+            (root/'HighQ').rename(root/'removed')
+            self.assertEqual([p.filename for p in catalog.texture_indexes(root,root,primary.hash)],['_.index.low.bin'])
+
+    def test_reviewed_exit_tiles_require_matching_tag_and_animated_actor(self):
+        actor='metadata/miscellaneousobjects/areatransition_animate_toggleable'
+        text=f'version 36\n1\n"tower_exit"\nk 2 1 0\nk 1 1 1 0 n 0\n5 5 0 0 1 "visual.ao" "{actor}"'
+        self.assertEqual(campaign_scan.room_evidence(text)[1],{('tower_exit','exit')})
+        self.assertIsNone(campaign_scan.actor_role(actor+'_controller'))
+        self.assertTrue(campaign_scan.room_feature('domeslookouttower_01.tdt','tower_exit','exit'))
+        self.assertFalse(campaign_scan.room_feature('domeslookouttower_01.tdt','town','exit'))
 
     def test_room_actor_must_be_inside_a_specific_tagged_cell(self):
         text='version 31\n1\n"ritual_site"\nk 2 1 0\nk 1 1 1 0 n 0\n5 5 0 0 1 "visual.ao" "mapboss"'

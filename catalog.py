@@ -8,7 +8,7 @@ FILE = struct.Struct('<QIII')
 DIRECTORY = struct.Struct('<QIII')
 
 
-class Catalog:
+class FileTable:
     def __init__(self, path):
         self.raw = reader.Bundle(path).read()
         raw = self.raw
@@ -29,8 +29,46 @@ class Catalog:
         self.count = U32.unpack_from(raw, pos)[0]
         self.start = pos + 4
         self.end = self.start + self.count * FILE.size
-        if not 0 < self.count <= 20000000 or self.end + 24 > len(raw):
+        if not 0 < self.count <= 20000000 or self.end > len(raw):
             raise ValueError('Corrupt file table.')
+
+    def records(self, paths, optional=()):
+        wanted = {self.hash(p): p for p in paths}
+        if len(wanted) != len(paths):
+            raise ValueError('Two requested resource names have the same hash.')
+        found = {}
+        for i, (h, bundle, offset, size) in enumerate(FILE.iter_unpack(memoryview(self.raw)[self.start:self.end])):
+            if h in wanted:
+                p = wanted[h]
+                if p in found or bundle >= len(self.bundles) or offset + size > self.bundles[bundle][1]:
+                    raise ValueError('Invalid resource record: ' + p)
+                found[p] = (self.start + i*FILE.size, bundle, offset, size)
+        missing = set(paths).difference(found, optional)
+        if missing:
+            raise ValueError('Resource missing from index: ' + ', '.join(sorted(missing)[:5]))
+        return found
+
+    def read(self, record, base, live, cache=None, limit=None):
+        _, bundle, offset, size = record
+        name, expected, _ = self.bundles[bundle]
+        if cache is None:
+            cache = {}
+        if name not in cache:
+            path = Path(base) / name
+            if not path.is_file():
+                path = Path(live) / name
+            obj = reader.Bundle(path)
+            if obj.h[0] != expected:
+                raise ValueError('Bundle version differs from the index: ' + name)
+            cache[name] = obj
+        return cache[name].read(offset, size if limit is None else min(size,limit))
+
+class Catalog(FileTable):
+    def __init__(self,path):
+        super().__init__(path)
+        raw=self.raw
+        if self.end+24>len(raw):
+            raise ValueError('Missing directory table.')
         self.directories = U32.unpack_from(raw, self.end)[0]
         self.dirpos = self.end + 4
         self.nested = self.dirpos + self.directories * DIRECTORY.size
@@ -79,34 +117,35 @@ class Catalog:
                 else:
                     yield name.decode('utf-8')
 
-    def records(self, paths, optional=()):
-        wanted = {self.hash(p): p for p in paths}
-        if len(wanted) != len(paths):
-            raise ValueError('Two requested resource names have the same hash.')
-        found = {}
-        for i, (h, bundle, offset, size) in enumerate(FILE.iter_unpack(memoryview(self.raw)[self.start:self.end])):
-            if h in wanted:
-                p = wanted[h]
-                if p in found or bundle >= len(self.bundles) or offset + size > self.bundles[bundle][1]:
-                    raise ValueError('Invalid resource record: ' + p)
-                found[p] = (self.start + i*FILE.size, bundle, offset, size)
-        missing = set(paths).difference(found, optional)
-        if missing:
-            raise ValueError('Resource missing from index: ' + ', '.join(sorted(missing)[:5]))
-        return found
+class TextureIndex(FileTable):
+    def __init__(self,path,quality,hash_path):
+        super().__init__(path)
+        self.filename=path.name
+        self.hash=hash_path
+        if self.end!=len(self.raw):
+            raise ValueError('Unsupported texture index: '+path.name)
+        prefix=quality.lower()+'q/streaming/'
+        self.donors=[i for i,(name,_,_) in enumerate(self.bundles)
+                     if name.lower().startswith(prefix) and '/minimap' in name.lower()][:3]
+        if not self.donors:
+            raise ValueError('No minimap bundles in '+path.name)
 
-    def read(self, record, base, live, cache=None, limit=None):
-        _, bundle, offset, size = record
-        name, expected, _ = self.bundles[bundle]
-        if cache is None:
-            cache = {}
-        if name not in cache:
-            path = Path(base) / name
-            if not path.is_file():
-                path = Path(live) / name
-            obj = reader.Bundle(path)
-            if obj.h[0] != expected:
-                raise ValueError('Bundle version differs from the index: ' + name)
-            cache[name] = obj
-        return cache[name].read(offset, size if limit is None else min(size,limit))
 
+def installed_texture_indexes(live):
+    root = Path(live)
+    for quality in ('High', 'Low'):
+        filename = '_.index.' + quality.lower() + '.bin'
+        if (root / filename).is_file() and (root / (quality + 'Q')).is_dir():
+            yield quality, filename
+
+
+def texture_indexes(base,live,hash_path=None):
+    if base is None or live is None:
+        return []
+    tables=[]
+    for quality,filename in installed_texture_indexes(live):
+        path=Path(base)/filename
+        if not path.is_file():
+            path=Path(live)/filename
+        tables.append(TextureIndex(path,quality,hash_path))
+    return tables
